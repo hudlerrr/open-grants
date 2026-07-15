@@ -1,0 +1,52 @@
+---
+import '../styles/global.css';
+
+interface Props {
+  title?: string;
+  description?: string;
+  activePage?: string;
+}
+
+const {
+  title = 'Open Grants',
+  description = 'Award and evaluation data across London boroughs — making public grant spend meet public performance.',
+  activePage = '',
+} = Astro.props;
+
+const fullTitle = title === 'Open Grants' ? title : `${title} — Open Grants`;
+---
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content={description} />
+  <title>{fullTitle}</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%230d9488'/><text x='6' y='23' font-size='20' fill='white'>⬡</text></svg>" />
+</head>
+<body>
+  <header class="site-nav">
+    <div class="inner">
+      <a href="/" class="wordmark">Open Grants</a>
+      <nav>
+        <a href="/" class={activePage === 'coverage' ? 'active' : ''}>Coverage</a>
+        <a href="/london-councils" class={activePage === 'london-councils' ? 'active' : ''}>Pan-London</a>
+        <a href="/tower-hamlets" class={activePage === 'tower-hamlets' ? 'active' : ''}>Tower Hamlets</a>
+        <a href="/method" class={activePage === 'method' ? 'active' : ''}>Method</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <slot />
+  </main>
+
+  <footer class="site-footer">
+    <div class="inner">
+      <span>Open Grants — draft Jul 2026. W1 light scan data.</span>
+      <span>Working title. Not affiliated with 360Giving or London Councils.</span>
+    </div>
+  </footer>
+</body>
+</html>
+

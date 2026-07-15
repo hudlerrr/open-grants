@@ -1,43 +1,37 @@
-# Astro Starter Kit: Minimal
+# Open Grants (working title)
 
-```sh
-npm create astro@latest -- --template minimal
+Making public grant *spend* meet public *performance* across London authorities.
+
+360Giving opens awards. Council evaluation stays on each borough's own cycles and methods — rarely tied back to what was funded. This site maps the gap.
+
+## Layers
+
+| Route | Layer | Status |
+|-------|-------|--------|
+| `/` | L1 — London Borough Coverage Index | Live (W1 light scan, Jul 2026) |
+| `/london-councils` | L2 — Pan-London bodies | Stub |
+| `/tower-hamlets` | L3 — Tower Hamlets MCGP deep dive | Stub + link to prototype |
+| `/method` | Scoring methodology | Live |
+
+## Data
+
+- `public/data/borough-coverage.json` — 33 boroughs + 2 pan-London bodies
+- `public/data/london-boroughs.geojson` — ONS simplified boundaries (E09 codes)
+
+Research notes live in `docs/notes/prototype-open-grants/` (sibling repo), not here.
+
+## Stack
+
+Astro 4 static site. No framework dependencies. Vanilla JS for map/table interactivity.
+
+## Dev
+
+```bash
+npm install
+npm run dev       # localhost:4321
+npm run build     # static output → dist/
 ```
 
-> 🧑‍🚀 **Seasoned astronaut?** Delete this file. Have fun!
+## Deploy
 
-## 🚀 Project Structure
-
-Inside of your Astro project, you'll see the following folders and files:
-
-```text
-/
-├── public/
-├── src/
-│   └── pages/
-│       └── index.astro
-└── package.json
-```
-
-Astro looks for `.astro` or `.md` files in the `src/pages/` directory. Each page is exposed as a route based on its file name.
-
-There's nothing special about `src/components/`, but that's where we like to put any Astro/React/Vue/Svelte/Preact components.
-
-Any static assets, like images, can be placed in the `public/` directory.
-
-## 🧞 Commands
-
-All commands are run from the root of the project, from a terminal:
-
-| Command                   | Action                                           |
-| :------------------------ | :----------------------------------------------- |
-| `npm install`             | Installs dependencies                            |
-| `npm run dev`             | Starts local dev server at `localhost:4321`      |
-| `npm run build`           | Build your production site to `./dist/`          |
-| `npm run preview`         | Preview your build locally, before deploying     |
-| `npm run astro ...`       | Run CLI commands like `astro add`, `astro check` |
-| `npm run astro -- --help` | Get help using the Astro CLI                     |
-
-## 👀 Want to learn more?
-
-Feel free to check [our documentation](https://docs.astro.build) or jump into our [Discord server](https://astro.build/chat).
+Static host (Render static site / Netlify / Cloudflare Pages). No server required.
