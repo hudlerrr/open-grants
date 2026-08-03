@@ -3,185 +3,61 @@ import Layout from '../layouts/Layout.astro';
 import coverageRaw from '../../public/data/borough-coverage.json';
 
 const boroughs = coverageRaw.rows.filter(r => r.entity_type === 'BOROUGH');
-const panLondon = coverageRaw.rows.filter(r => r.entity_type === 'PAN_LONDON');
-
-// Summary stats
-const activeCount = boroughs.filter(b => b.threesix_status === 'ACTIVE').length;
+const activeCount     = boroughs.filter(b => b.threesix_status === 'ACTIVE').length;
 const structuredCount = boroughs.filter(b => b.eval_accessibility === 'STRUCTURED_TABLES').length;
-const possibleJoin = boroughs.filter(b => b.award_eval_join === 'POSSIBLE').length;
-const scanned = boroughs.filter(b => b.extraction_confidence > 0.30).length;
-
-function pillClass(field: string, value: string) {
-  if (field === 'threesix_status') {
-    return { 'ACTIVE': 'pill-active', 'OUTDATED': 'pill-outdated', 'MISSING': 'pill-missing' }[value] ?? 'pill-missing';
-  }
-  if (field === 'eval_accessibility') {
-    return { 'STRUCTURED_TABLES': 'pill-structured', 'NARRATIVE_BLOCKS': 'pill-narrative', 'CLOSED': 'pill-closed' }[value] ?? 'pill-closed';
-  }
-  if (field === 'award_eval_join') {
-    return {
-      'POSSIBLE': 'pill-possible',
-      'AWARDS_ONLY': 'pill-awards-only',
-      'EVAL_ONLY': 'pill-eval-only',
-      'NEITHER': 'pill-neither'
-    }[value] ?? 'pill-neither';
-  }
-  return '';
-}
-
-function shortLabel(field: string, value: string) {
-  if (field === 'eval_accessibility') {
-    return { 'STRUCTURED_TABLES': 'STRUCTURED', 'NARRATIVE_BLOCKS': 'NARRATIVE', 'CLOSED': 'CLOSED' }[value] ?? value;
-  }
-  return value;
-}
+const total           = boroughs.length;
 ---
 
-<Layout title="Open Grants" activePage="coverage">
+<Layout title="Open Grants" activePage="home">
 
-  <!-- ── Hero ──────────────────────────────────────────────── -->
-  <section class="hero-section">
-    <div class="container">
-      <div class="hero-eyebrow mono">Layer 1 — London Borough Coverage Index</div>
-      <h1>Awards are sometimes open.<br/><span class="accent-text">Evaluation almost never is.</span></h1>
+  <!-- ── Hero — full viewport, centered ──────────────── -->
+  <section class="hero">
+    <div class="hero-inner">
+      <h1>Tracking the state of<br/>open grant evaluation</h1>
       <p class="hero-sub">
-        360Giving opens grant award data. Council evaluation stays on each borough's own cycles and methods —
-        rarely tied back to what was funded, and almost never queryable.
-        This index maps the gap borough-by-borough as a baseline for change.
+        Public grant spend should meet public performance.<br/>
+        This index maps where London boroughs publish awards, where they publish evaluation,<br/>
+        and where the two layers could join — but never do.
       </p>
 
-      <div class="stat-row">
-        <div class="stat-card">
-          <div class="stat-num" style="color: var(--green-400)">{activeCount}</div>
-          <div class="stat-label">boroughs publish<br/>awards to 360Giving</div>
-        </div>
-        <div class="stat-card">
-          <div class="stat-num" style="color: var(--teal-400)">{structuredCount}</div>
-          <div class="stat-label">boroughs publish<br/>structured eval data</div>
-        </div>
-        <div class="stat-card">
-          <div class="stat-num" style="color: var(--amber-400)">{possibleJoin}</div>
-          <div class="stat-label">boroughs where<br/>award + eval can join</div>
-        </div>
-        <div class="stat-card">
-          <div class="stat-num" style="color: var(--slate-400)">{scanned}</div>
-          <div class="stat-label">boroughs<br/>light-scanned (Jul 2026)</div>
-        </div>
-      </div>
-
-      <!-- Duo bars: punchline visual -->
-      <div class="gap-punchline">
-        <h2 class="gap-title">The data capacity gap</h2>
-        <p class="muted gap-sub">Active 360Giving publishers tend to have no public evaluation. Structured eval exists only where there are no 360Giving awards.</p>
-        <div class="duo-bars" id="duo-bars">
-          <!-- rendered by client script -->
-        </div>
+      <!-- Three compact action boxes (OKFN style) -->
+      <div class="hero-boxes">
+        <a href="/coverage" class="hero-box">
+          <strong>Compare boroughs</strong>
+          <span>Map and table of all 33 London boroughs — award data, eval access, and the join gap.</span>
+        </a>
+        <a href="/about" class="hero-box">
+          <strong>Understand the gap</strong>
+          <span>Why award and evaluation data almost never co-exist — and what it would mean to change that.</span>
+        </a>
+        <a href="/method" class="hero-box">
+          <strong>Read the method</strong>
+          <span>How each borough was scored — field definitions, confidence tiers, and known gaps.</span>
+        </a>
       </div>
     </div>
   </section>
 
-  <!-- ── Map | Table toggle ─────────────────────────────────── -->
-  <section class="section">
+  <!-- ── Stats strip ─────────────────────────────────── -->
+  <section class="stats-bar">
     <div class="container">
-      <div class="toolbar">
-        <div class="view-toggle">
-          <button class="active" id="btn-map" onclick="showView('map')">Map</button>
-          <button id="btn-table" onclick="showView('table')">Table</button>
+      <div class="stats-items">
+        <div class="stats-item">
+          <span class="stats-num">{total}</span>
+          <span class="stats-label">London boroughs.</span>
         </div>
-        <div class="filter-bar" id="filter-bar">
-          <span class="dimmed" style="font-size:0.75rem;margin-right:0.25rem">Filter by eval:</span>
-          <button class="filter-btn active" data-filter="all" onclick="setFilter('all', this)">All</button>
-          <button class="filter-btn" data-filter="STRUCTURED_TABLES" onclick="setFilter('STRUCTURED_TABLES', this)">Structured</button>
-          <button class="filter-btn" data-filter="NARRATIVE_BLOCKS" onclick="setFilter('NARRATIVE_BLOCKS', this)">Narrative</button>
-          <button class="filter-btn" data-filter="CLOSED" onclick="setFilter('CLOSED', this)">Closed</button>
+        <div class="stats-item">
+          <span class="stats-num">{activeCount}</span>
+          <span class="stats-label">active 360Giving publishers.</span>
         </div>
-        <span class="dimmed" style="font-size:0.72rem;margin-left:auto">Click a borough to see details</span>
-      </div>
-
-      <!-- Map view -->
-      <div id="view-map" class="view-pane" style="margin-top:1.25rem">
-        <div id="map-container">
-          <svg id="london-map" viewBox="0 0 800 520" xmlns="http://www.w3.org/2000/svg"></svg>
-          <div class="map-legend" id="map-legend">
-            <h4>Eval accessibility</h4>
-            <div class="legend-item"><div class="legend-swatch" style="background:#14b8a6"></div> Structured tables</div>
-            <div class="legend-item"><div class="legend-swatch" style="background:#a78bfa"></div> Narrative blocks</div>
-            <div class="legend-item"><div class="legend-swatch" style="background:#1e293b"></div> Closed</div>
-            <div class="legend-item"><div class="legend-swatch" style="background:#0f1f35;border:1px dashed #334155"></div> Unscanned</div>
-          </div>
-          <div id="map-tooltip" style="position:absolute;display:none;background:rgba(10,22,40,0.95);border:1px solid rgba(255,255,255,0.12);padding:0.5rem 0.75rem;border-radius:6px;font-size:0.78rem;pointer-events:none;z-index:10;white-space:nowrap;color:#e2e8f0;"></div>
+        <div class="stats-item">
+          <span class="stats-num">{structuredCount}</span>
+          <span class="stats-label">structured evaluation layers.</span>
         </div>
-
-        <!-- Pan-London callouts (off-map) -->
-        <div class="pan-london-callouts">
-          <span class="callout-label">Pan-London:</span>
-          {panLondon.map(b => (
-            <button
-              class="callout-btn"
-              data-borough={JSON.stringify(b).replace(/"/g, '&quot;')}
-              onclick={`showDetail(this)`}
-            >
-              {b.borough_name}
-              <span class={`pill ${pillClass('eval_accessibility', b.eval_accessibility)}`}>
-                {shortLabel('eval_accessibility', b.eval_accessibility)}
-              </span>
-            </button>
-          ))}
+        <div class="stats-item">
+          <span class="stats-num">0</span>
+          <span class="stats-label">boroughs with both.</span>
         </div>
-      </div>
-
-      <!-- Table view -->
-      <div id="view-table" class="view-pane" style="display:none;margin-top:1.25rem">
-        <div class="coverage-table-wrap">
-          <table class="coverage-table" id="coverage-table">
-            <thead>
-              <tr>
-                <th onclick="sortTable('borough_name', this)">Borough</th>
-                <th onclick="sortTable('threesix_status', this)">360G status</th>
-                <th onclick="sortTable('eval_accessibility', this)">Eval access</th>
-                <th onclick="sortTable('reporting_cadence', this)">Cadence</th>
-                <th onclick="sortTable('award_eval_join', this)">Join</th>
-                <th>Confidence</th>
-                <th>Links</th>
-              </tr>
-            </thead>
-            <tbody id="table-body">
-            </tbody>
-          </table>
-        </div>
-      </div>
-
-      <!-- Detail panel (shared between map + table) -->
-      <div id="detail-panel">
-        <div class="detail-header">
-          <div>
-            <div class="detail-borough-name" id="dp-name"></div>
-            <div id="dp-entity" style="font-size:0.75rem;color:var(--text-muted);margin-top:0.2rem"></div>
-          </div>
-          <button class="detail-close" onclick="closeDetail()">✕ close</button>
-        </div>
-        <div class="detail-pills" id="dp-pills"></div>
-        <div class="detail-notes" id="dp-notes"></div>
-        <div class="detail-links" id="dp-links"></div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ── Provenance ─────────────────────────────────────────── -->
-  <section class="section" style="padding-top:0">
-    <div class="container">
-      <div class="provenance-box">
-        <h3>About this data</h3>
-        <p>
-          Rows with confidence ≤ 0.30 are defaults — the borough was not light-scanned and defaults to MISSING/CLOSED/NONE/LOW.
-          Scan methodology: 360Giving registry search + council democracy portal + GrantNav org page + grant committee PDFs where accessible.
-          W1 scan completed Jul 2026. Fields added pending full L2 pass.
-        </p>
-        <p style="margin-top:0.5rem">
-          Source data and methodology notes:
-          <a href="https://github.com/opengrants" target="_blank">github.com/opengrants</a> ·
-          Data schema: <a href="/method">Method page</a>
-        </p>
       </div>
     </div>
   </section>
@@ -189,428 +65,114 @@ function shortLabel(field: string, value: string) {
 </Layout>
 
 <style>
-.hero-section {
-  padding: 4rem 0 2rem;
-  background: linear-gradient(180deg, rgba(13,148,136,0.06) 0%, transparent 100%);
+/* ── Hero ─────────────────────────────────────────────────── */
+.hero {
+  min-height: calc(100vh - 56px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(160deg, #f0fdfa 0%, #f8fafc 50%, #ede9fe 100%);
   border-bottom: 1px solid var(--border);
+  padding: 4rem 1.5rem;
 }
 
-.hero-eyebrow {
-  font-size: 0.75rem;
-  letter-spacing: 0.08em;
-  color: var(--teal-400);
-  text-transform: uppercase;
-  margin-bottom: 1.25rem;
-  display: block;
+.hero-inner {
+  max-width: 780px;
+  width: 100%;
+  text-align: center;
 }
 
-.accent-text { color: var(--teal-400); }
+.hero-inner h1 {
+  font-size: clamp(2.2rem, 5vw, 3.5rem);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  line-height: 1.15;
+  color: var(--text-primary);
+}
 
 .hero-sub {
+  margin-top: 1.5rem;
+  font-size: clamp(0.95rem, 2vw, 1.05rem);
   color: var(--text-secondary);
-  max-width: 640px;
-  margin-top: 1rem;
-  font-size: 1rem;
-  line-height: 1.7;
+  line-height: 1.75;
 }
 
-.gap-punchline {
-  margin-top: 3rem;
-  padding-top: 2rem;
-  border-top: 1px solid var(--border);
-}
-
-.gap-title { margin-bottom: 0.4rem; }
-.gap-sub { margin-bottom: 1.5rem; font-size: 0.88rem; }
-
-.toolbar {
-  display: flex;
-  align-items: center;
+/* ── Hero boxes ─────────────────────────────────────────── */
+.hero-boxes {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
   gap: 1rem;
-  flex-wrap: wrap;
+  margin-top: 3rem;
+  text-align: left;
 }
 
-.pan-london-callouts {
-  display: flex;
-  align-items: center;
-  gap: 0.75rem;
-  margin-top: 1rem;
-  padding: 0.75rem 1rem;
-  background: rgba(255,255,255,0.025);
-  border-radius: var(--radius);
-  border: 1px solid var(--border);
-  flex-wrap: wrap;
+@media (max-width: 640px) {
+  .hero-boxes { grid-template-columns: 1fr; }
+  .hero-sub br { display: none; }
 }
 
-.callout-label { font-size: 0.75rem; color: var(--text-muted); font-weight: 600; letter-spacing: 0.04em; }
-
-.callout-btn {
-  background: none;
-  border: 1px solid var(--border);
-  color: var(--text-secondary);
-  padding: 0.3rem 0.6rem 0.3rem 0.75rem;
-  border-radius: var(--radius);
-  cursor: pointer;
-  font-family: var(--font-sans);
-  font-size: 0.8rem;
-  display: flex;
-  align-items: center;
-  gap: 0.5rem;
-  transition: all 0.15s;
-}
-.callout-btn:hover { border-color: var(--border-light); color: var(--text-primary); background: rgba(255,255,255,0.04); }
-
-.provenance-box {
-  background: var(--bg-card);
-  border: 1px solid var(--border);
+.hero-box {
+  background: rgba(255, 255, 255, 0.75);
+  border: 1px solid var(--border-md);
   border-radius: var(--radius-lg);
-  padding: 1.5rem;
+  padding: 1.25rem;
+  text-decoration: none;
+  display: block;
+  transition: background 0.15s, box-shadow 0.15s, border-color 0.15s;
+}
+
+.hero-box:hover {
+  background: rgba(255, 255, 255, 0.95);
+  box-shadow: var(--shadow-md);
+  border-color: var(--accent-border);
+  text-decoration: none;
+}
+
+.hero-box strong {
+  display: block;
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  margin-bottom: 0.4rem;
+}
+
+.hero-box span {
+  font-size: 0.79rem;
+  color: var(--text-secondary);
+  line-height: 1.55;
+}
+
+/* ── Stats bar ──────────────────────────────────────────── */
+.stats-bar {
+  background: #fff;
+  border-bottom: 1px solid var(--border);
+  padding: 1.25rem 0;
+}
+
+.stats-items {
+  display: flex;
+  gap: 2.5rem;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: baseline;
+}
+
+.stats-item {
+  display: flex;
+  align-items: baseline;
+  gap: 0.4rem;
+}
+
+.stats-num {
+  font-size: 1.5rem;
+  font-weight: 700;
+  font-family: var(--font-mono);
+  color: var(--text-primary);
+  line-height: 1;
+}
+
+.stats-label {
   font-size: 0.82rem;
   color: var(--text-secondary);
-  line-height: 1.7;
-}
-.provenance-box h3 {
-  font-size: 0.8rem;
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
-  color: var(--text-muted);
-  margin-bottom: 0.75rem;
-  font-weight: 600;
 }
 </style>
-
-<script define:vars={{ coverageRows: coverageRaw.rows }}>
-
-// ── Colour maps ───────────────────────────────────────────────
-const evalColour = {
-  STRUCTURED_TABLES: '#0f766e',
-  NARRATIVE_BLOCKS:  '#6d28d9',
-  CLOSED:            '#162034',
-};
-const evalStroke = {
-  STRUCTURED_TABLES: '#14b8a6',
-  NARRATIVE_BLOCKS:  '#a78bfa',
-  CLOSED:            '#1e293b',
-};
-const unscannedFill   = '#0f1f35';
-const unscannedStroke = '#1e3050';
-
-function evalFill(row) {
-  return row.extraction_confidence > 0.3 ? (evalColour[row.eval_accessibility] ?? unscannedFill) : unscannedFill;
-}
-function evalSt(row) {
-  return row.extraction_confidence > 0.3 ? (evalStroke[row.eval_accessibility] ?? unscannedStroke) : unscannedStroke;
-}
-
-const pillMeta = {
-  ACTIVE:            { css: 'pill-active',      label: 'ACTIVE' },
-  OUTDATED:          { css: 'pill-outdated',     label: 'OUTDATED' },
-  MISSING:           { css: 'pill-missing',      label: 'MISSING' },
-  STRUCTURED_TABLES: { css: 'pill-structured',   label: 'STRUCTURED' },
-  NARRATIVE_BLOCKS:  { css: 'pill-narrative',    label: 'NARRATIVE' },
-  CLOSED:            { css: 'pill-closed',        label: 'CLOSED' },
-  POSSIBLE:          { css: 'pill-possible',     label: 'POSSIBLE' },
-  AWARDS_ONLY:       { css: 'pill-awards-only',  label: 'AWARDS ONLY' },
-  EVAL_ONLY:         { css: 'pill-eval-only',    label: 'EVAL ONLY' },
-  NEITHER:           { css: 'pill-neither',      label: 'NEITHER' },
-};
-
-function makePill(val) {
-  const m = pillMeta[val];
-  if (!m) return `<span class="pill pill-missing">${val}</span>`;
-  return `<span class="pill ${m.css}">${m.label}</span>`;
-}
-
-// ── Duo bars ──────────────────────────────────────────────────
-function renderDuoBars() {
-  const borough = coverageRows.filter(r => r.entity_type === 'BOROUGH');
-  const active    = borough.filter(r => r.threesix_status === 'ACTIVE').length;
-  const outdated  = borough.filter(r => r.threesix_status === 'OUTDATED').length;
-  const structured = borough.filter(r => r.eval_accessibility === 'STRUCTURED_TABLES').length;
-  const narrative  = borough.filter(r => r.eval_accessibility === 'NARRATIVE_BLOCKS').length;
-  const n = borough.length;
-
-  const bars = [
-    {
-      label: '360Giving status',
-      segments: [
-        { label: `ACTIVE ${active}`, pct: active/n*100, bg: '#166534', fg: '#4ade80' },
-        { label: `OUTDATED ${outdated}`, pct: outdated/n*100, bg: '#78350f', fg: '#fbbf24' },
-        { label: `MISSING ${n-active-outdated}`, pct: (n-active-outdated)/n*100, bg: '#1e293b', fg: '#64748b' },
-      ]
-    },
-    {
-      label: 'Eval accessibility',
-      segments: [
-        { label: `STRUCTURED ${structured}`, pct: structured/n*100, bg: '#134e4a', fg: '#2dd4bf' },
-        { label: `NARRATIVE ${narrative}`, pct: narrative/n*100, bg: '#2e1065', fg: '#a78bfa' },
-        { label: `CLOSED ${n-structured-narrative}`, pct: (n-structured-narrative)/n*100, bg: '#162034', fg: '#475569' },
-      ]
-    },
-  ];
-
-  const container = document.getElementById('duo-bars');
-  if (!container) return;
-  container.innerHTML = bars.map(b => `
-    <div class="duo-bar-row">
-      <div class="duo-bar-label">${b.label}</div>
-      <div class="duo-bar-track">
-        ${b.segments.map(s => `
-          <div class="duo-bar-segment" style="width:${s.pct}%;background:${s.bg};color:${s.fg}">
-            ${s.pct > 8 ? s.label : ''}
-          </div>
-        `).join('')}
-      </div>
-    </div>
-  `).join('');
-}
-
-// ── Table ─────────────────────────────────────────────────────
-let tableData = [...coverageRows];
-let sortKey = 'borough_name';
-let sortDir = 1;
-let filterVal = 'all';
-let activeId = null;
-
-function renderTable() {
-  const tbody = document.getElementById('table-body');
-  if (!tbody) return;
-
-  let rows = tableData;
-  if (filterVal !== 'all') rows = rows.filter(r => r.eval_accessibility === filterVal);
-  rows = [...rows].sort((a, b) => {
-    const av = a[sortKey] ?? '';
-    const bv = b[sortKey] ?? '';
-    return av < bv ? -sortDir : av > bv ? sortDir : 0;
-  });
-
-  tbody.innerHTML = rows.map(r => {
-    const links = [];
-    if (r.grantnav_url) links.push(`<a href="${r.grantnav_url}" target="_blank" title="GrantNav">GN</a>`);
-    if (r.democracy_url) links.push(`<a href="${r.democracy_url}" target="_blank" title="Democracy portal">DM</a>`);
-
-    return `<tr class="${r.id === activeId ? 'active-row' : ''}" onclick="showDetailFromRow('${r.id}')">
-      <td class="td-borough">${r.borough_name}${r.entity_type === 'PAN_LONDON' ? ' <span style="font-size:0.65rem;color:var(--text-muted)">(pan)</span>' : ''}</td>
-      <td>${makePill(r.threesix_status)}</td>
-      <td>${makePill(r.eval_accessibility)}</td>
-      <td><span class="pill pill-missing" style="font-size:0.65rem">${r.reporting_cadence}</span></td>
-      <td>${makePill(r.award_eval_join)}</td>
-      <td class="td-confidence">${Math.round(r.extraction_confidence * 100)}%</td>
-      <td class="td-links">${links.join('')}</td>
-    </tr>`;
-  }).join('');
-}
-
-window.sortTable = function(key, th) {
-  if (sortKey === key) sortDir = -sortDir;
-  else { sortKey = key; sortDir = 1; }
-  document.querySelectorAll('.coverage-table th').forEach(el => el.classList.remove('sort-asc','sort-desc'));
-  th.classList.add(sortDir === 1 ? 'sort-asc' : 'sort-desc');
-  renderTable();
-};
-
-window.setFilter = function(val, btn) {
-  filterVal = val;
-  document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
-  btn.classList.add('active');
-  renderTable();
-  if (mapReady) renderMapColours();
-};
-
-// ── Detail panel ──────────────────────────────────────────────
-window.showDetailFromRow = function(id) {
-  const row = coverageRows.find(r => r.id === id);
-  if (!row) return;
-  activeId = id;
-  renderDetailPanel(row);
-  renderTable();
-};
-
-window.showDetail = function(btn) {
-  try {
-    const row = JSON.parse(btn.getAttribute('data-borough').replace(/&quot;/g, '"'));
-    renderDetailPanel(row);
-  } catch(e) {}
-};
-
-window.closeDetail = function() {
-  document.getElementById('detail-panel').classList.remove('visible');
-  activeId = null;
-  renderTable();
-  // deselect map
-  document.querySelectorAll('#london-map path').forEach(p => p.setAttribute('stroke-width', '0.5'));
-};
-
-function renderDetailPanel(row) {
-  document.getElementById('dp-name').textContent = row.borough_name;
-  document.getElementById('dp-entity').textContent =
-    row.entity_type === 'PAN_LONDON' ? 'Pan-London body' : `London Borough · ${row.id}`;
-
-  document.getElementById('dp-pills').innerHTML = [
-    makePill(row.threesix_status),
-    makePill(row.eval_accessibility),
-    makePill(row.award_eval_join),
-    `<span class="pill pill-missing" style="font-size:0.65rem">${row.reporting_cadence}</span>`,
-    `<span class="pill pill-missing" style="font-size:0.65rem">conf: ${Math.round(row.extraction_confidence*100)}%</span>`,
-  ].join('');
-
-  document.getElementById('dp-notes').textContent = row.evidence_notes;
-
-  const links = [];
-  if (row.grantnav_url) links.push(`<a href="${row.grantnav_url}" target="_blank">↗ GrantNav</a>`);
-  if (row.democracy_url) links.push(`<a href="${row.democracy_url}" target="_blank">↗ Democracy portal</a>`);
-  document.getElementById('dp-links').innerHTML = links.join('');
-
-  document.getElementById('detail-panel').classList.add('visible');
-  document.getElementById('detail-panel').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-}
-
-// ── Map ───────────────────────────────────────────────────────
-let mapReady = false;
-const byOns = {};
-coverageRows.forEach(r => { if (r.ons_code) byOns[r.ons_code] = r; });
-
-async function initMap() {
-  const svg = document.getElementById('london-map');
-  if (!svg) return;
-
-  let geojson;
-  try {
-    const res = await fetch('/data/london-boroughs.geojson');
-    geojson = await res.json();
-  } catch(e) { console.error('Failed to load GeoJSON', e); return; }
-
-  // Project GeoJSON to SVG viewBox 0 0 800 520
-  // Compute bounding box from all coords
-  let minLng = Infinity, maxLng = -Infinity, minLat = Infinity, maxLat = -Infinity;
-  geojson.features.forEach(feat => {
-    eachCoord(feat.geometry, ([lng, lat]) => {
-      if (lng < minLng) minLng = lng;
-      if (lng > maxLng) maxLng = lng;
-      if (lat < minLat) minLat = lat;
-      if (lat > maxLat) maxLat = lat;
-    });
-  });
-
-  const W = 800, H = 520, PAD = 20;
-  const scaleX = (W - PAD*2) / (maxLng - minLng);
-  const scaleY = (H - PAD*2) / (maxLat - minLat);
-  const scale = Math.min(scaleX, scaleY);
-  const offsetX = PAD + ((W - PAD*2) - (maxLng - minLng) * scale) / 2;
-  const offsetY = PAD + ((H - PAD*2) - (maxLat - minLat) * scale) / 2;
-
-  function project([lng, lat]) {
-    const x = (lng - minLng) * scale + offsetX;
-    const y = H - ((lat - minLat) * scale + offsetY); // flip Y
-    return [x, y];
-  }
-
-  function ringToPath(ring) {
-    return ring.map((coord, i) => {
-      const [x, y] = project(coord);
-      return `${i === 0 ? 'M' : 'L'}${x.toFixed(1)},${y.toFixed(1)}`;
-    }).join(' ') + 'Z';
-  }
-
-  function geomToPath(geom) {
-    if (geom.type === 'Polygon') {
-      return geom.coordinates.map(ringToPath).join(' ');
-    }
-    if (geom.type === 'MultiPolygon') {
-      return geom.coordinates.flatMap(p => p.map(ringToPath)).join(' ');
-    }
-    return '';
-  }
-
-  const tooltip = document.getElementById('map-tooltip');
-
-  geojson.features.forEach(feat => {
-    const ons = feat.properties.LAD13CD;
-    const name = feat.properties.LAD13NM;
-    const row = byOns[ons];
-    const d = geomToPath(feat.geometry);
-    if (!d) return;
-
-    const path = document.createElementNS('http://www.w3.org/2000/svg', 'path');
-    path.setAttribute('d', d);
-    path.setAttribute('fill', row ? evalFill(row) : unscannedFill);
-    path.setAttribute('stroke', row ? evalSt(row) : unscannedStroke);
-    path.setAttribute('stroke-width', '0.5');
-    path.setAttribute('data-ons', ons);
-    path.setAttribute('data-name', name);
-    path.style.cursor = 'pointer';
-    path.style.transition = 'fill 0.2s, opacity 0.15s';
-
-    path.addEventListener('mouseenter', e => {
-      path.setAttribute('opacity', '0.8');
-      const status = row?.threesix_status ?? '?';
-      const eval_ = row?.eval_accessibility ?? '?';
-      tooltip.style.display = 'block';
-      tooltip.innerHTML = `<strong>${name}</strong><br/>360G: ${status} · Eval: ${eval_}`;
-    });
-    path.addEventListener('mousemove', e => {
-      const rect = svg.getBoundingClientRect();
-      const mapRect = document.getElementById('map-container').getBoundingClientRect();
-      tooltip.style.left = (e.clientX - mapRect.left + 10) + 'px';
-      tooltip.style.top  = (e.clientY - mapRect.top  - 10) + 'px';
-    });
-    path.addEventListener('mouseleave', () => {
-      path.setAttribute('opacity', '1');
-      tooltip.style.display = 'none';
-    });
-    path.addEventListener('click', () => {
-      if (!row) return;
-      document.querySelectorAll('#london-map path').forEach(p => p.setAttribute('stroke-width', '0.5'));
-      path.setAttribute('stroke-width', '2');
-      activeId = row.id;
-      renderDetailPanel(row);
-      renderTable();
-    });
-
-    svg.appendChild(path);
-  });
-
-  mapReady = true;
-  renderMapColours();
-}
-
-function renderMapColours() {
-  if (!mapReady) return;
-  const show = filterVal === 'all' ? null : filterVal;
-  document.querySelectorAll('#london-map path').forEach(path => {
-    const ons = path.getAttribute('data-ons');
-    const row = byOns[ons];
-    if (!row) return;
-    if (show && row.eval_accessibility !== show) {
-      path.setAttribute('fill', '#0a1628');
-      path.setAttribute('opacity', '0.3');
-    } else {
-      path.setAttribute('fill', evalFill(row));
-      path.setAttribute('opacity', '1');
-    }
-  });
-}
-
-function eachCoord(geom, fn) {
-  if (geom.type === 'Polygon') {
-    geom.coordinates.forEach(ring => ring.forEach(fn));
-  } else if (geom.type === 'MultiPolygon') {
-    geom.coordinates.forEach(poly => poly.forEach(ring => ring.forEach(fn)));
-  }
-}
-
-// ── View toggle ───────────────────────────────────────────────
-window.showView = function(view) {
-  document.getElementById('view-map').style.display   = view === 'map'   ? 'block' : 'none';
-  document.getElementById('view-table').style.display = view === 'table' ? 'block' : 'none';
-  document.getElementById('btn-map').classList.toggle('active',   view === 'map');
-  document.getElementById('btn-table').classList.toggle('active', view === 'table');
-};
-
-// ── Init ──────────────────────────────────────────────────────
-document.addEventListener('DOMContentLoaded', () => {
-  renderDuoBars();
-  renderTable();
-  initMap();
-});
-</script>

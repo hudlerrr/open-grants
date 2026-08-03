@@ -1,0 +1,375 @@
+---
+import Layout from '../layouts/Layout.astro';
+import coverageRaw from '../../public/data/borough-coverage.json';
+
+const boroughs = coverageRaw.rows.filter(r => r.entity_type === 'BOROUGH');
+const panLondon = coverageRaw.rows.filter(r => r.entity_type === 'PAN_LONDON');
+
+function pillClass(field: string, value: string) {
+  if (field === 'threesix_status')
+    return { ACTIVE: 'pill-active', OUTDATED: 'pill-outdated', MISSING: 'pill-missing' }[value] ?? 'pill-missing';
+  if (field === 'eval_accessibility')
+    return { STRUCTURED_TABLES: 'pill-structured', NARRATIVE_BLOCKS: 'pill-narrative', CLOSED: 'pill-closed' }[value] ?? 'pill-closed';
+  if (field === 'award_eval_join')
+    return { POSSIBLE: 'pill-possible', AWARDS_ONLY: 'pill-awards-only', EVAL_ONLY: 'pill-eval-only', NEITHER: 'pill-neither' }[value] ?? 'pill-neither';
+  return '';
+}
+
+function shortLabel(field: string, value: string) {
+  if (field === 'eval_accessibility')
+    return { STRUCTURED_TABLES: 'STRUCTURED', NARRATIVE_BLOCKS: 'NARRATIVE', CLOSED: 'CLOSED' }[value] ?? value;
+  return value;
+}
+---
+
+<Layout title="Borough index" activePage="coverage" description="All 33 London boroughs — award data, eval accessibility, and the join gap. Sortable table and choropleth map.">
+
+  <section style="background:var(--bg-subtle);border-bottom:1px solid var(--border);padding:2rem 0">
+    <div class="container">
+      <span class="section-label">Layer 1</span>
+      <h1 style="font-size:1.75rem">London Borough Coverage Index</h1>
+      <p style="max-width:560px;margin-top:0.5rem;font-size:0.9rem">
+        Which boroughs publish grant awards to 360Giving? Which publish evaluation data? Who could join the two layers?
+        16 of 33 boroughs measured; remainder are defaults.
+      </p>
+    </div>
+  </section>
+
+  <section class="section" style="padding-top:2rem">
+    <div class="container">
+
+      <!-- Toolbar -->
+      <div class="toolbar">
+        <div class="view-toggle">
+          <button id="btn-table" class="active" onclick="showView('table')">Table</button>
+          <button id="btn-map" onclick="showView('map')">Map</button>
+        </div>
+        <div class="filter-bar" id="filter-bar">
+          <span style="font-size:0.72rem;color:var(--text-muted);margin-right:0.2rem">Filter eval:</span>
+          <button class="filter-btn active" data-filter="all" onclick="setFilter('all', this)">All</button>
+          <button class="filter-btn" data-filter="STRUCTURED_TABLES" onclick="setFilter('STRUCTURED_TABLES', this)">Structured</button>
+          <button class="filter-btn" data-filter="NARRATIVE_BLOCKS" onclick="setFilter('NARRATIVE_BLOCKS', this)">Narrative</button>
+          <button class="filter-btn" data-filter="CLOSED" onclick="setFilter('CLOSED', this)">Closed</button>
+        </div>
+        <span style="font-size:0.72rem;color:var(--text-muted);margin-left:auto">Click any row or borough for details</span>
+      </div>
+
+      <!-- Table view (default) -->
+      <div id="view-table" class="view-pane">
+        <div class="coverage-table-wrap" style="border-radius:0 0 var(--radius-lg) var(--radius-lg)">
+          <table class="coverage-table" id="coverage-table">
+            <thead>
+              <tr>
+                <th onclick="sortTable('borough_name', this)">Borough</th>
+                <th onclick="sortTable('threesix_status', this)">360G status</th>
+                <th onclick="sortTable('eval_accessibility', this)">Eval access</th>
+                <th onclick="sortTable('reporting_cadence', this)">Cadence</th>
+                <th onclick="sortTable('award_eval_join', this)">Join</th>
+                <th onclick="sortTable('extraction_confidence', this)">Confidence</th>
+                <th>Links</th>
+              </tr>
+            </thead>
+            <tbody id="table-body"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Map view (hidden by default) -->
+      <div id="view-map" class="view-pane" style="display:none">
+        <div id="map-container" style="border-radius:0 0 var(--radius-lg) var(--radius-lg)">
+          <svg id="london-map" viewBox="0 0 800 520" xmlns="http://www.w3.org/2000/svg"></svg>
+          <div class="map-legend" id="map-legend">
+            <h4>Eval accessibility</h4>
+            <div class="legend-item"><div class="legend-swatch" style="background:#0d9488"></div>Structured tables</div>
+            <div class="legend-item"><div class="legend-swatch" style="background:#7c3aed"></div>Narrative blocks</div>
+            <div class="legend-item"><div class="legend-swatch" style="background:#cbd5e1"></div>Closed</div>
+            <div class="legend-item"><div class="legend-swatch" style="background:#f1f5f9;border:1px dashed #cbd5e1"></div>Unscanned</div>
+          </div>
+          <div id="map-tooltip"></div>
+        </div>
+
+        <div class="pan-london-callouts">
+          <span class="callout-label">Pan-London</span>
+          {panLondon.map(b => (
+            <button
+              class="callout-btn"
+              data-borough={JSON.stringify(b).replace(/"/g, '&quot;')}
+              onclick="showDetail(this)"
+            >
+              {b.borough_name}
+              <span class={`pill ${pillClass('eval_accessibility', b.eval_accessibility)}`}>
+                {shortLabel('eval_accessibility', b.eval_accessibility)}
+              </span>
+            </button>
+          ))}
+        </div>
+      </div>
+
+      <!-- Detail panel -->
+      <div id="detail-panel">
+        <div class="detail-header">
+          <div>
+            <div class="detail-borough-name" id="dp-name"></div>
+            <div id="dp-entity" style="font-size:0.74rem;color:var(--text-muted);margin-top:0.15rem"></div>
+          </div>
+          <button class="detail-close" onclick="closeDetail()">✕ close</button>
+        </div>
+        <div class="detail-pills" id="dp-pills"></div>
+        <div class="detail-notes" id="dp-notes"></div>
+        <div class="detail-links" id="dp-links"></div>
+      </div>
+
+      <!-- Provenance -->
+      <div class="provenance-box" style="margin-top:1.5rem">
+        <h3>Data notes</h3>
+        <p>Confidence ≤ 0.30 = default (borough not scanned). Scan: 360Giving registry + council democracy portal + GrantNav org page + committee PDFs.
+        <a href="/method">Full methodology →</a></p>
+      </div>
+
+    </div>
+  </section>
+
+</Layout>
+
+<script define:vars={{ coverageRows: coverageRaw.rows }}>
+
+const evalColour = {
+  STRUCTURED_TABLES: '#0d9488',
+  NARRATIVE_BLOCKS:  '#7c3aed',
+  CLOSED:            '#e2e8f0',
+};
+const evalStroke = {
+  STRUCTURED_TABLES: '#0f766e',
+  NARRATIVE_BLOCKS:  '#6d28d9',
+  CLOSED:            '#cbd5e1',
+};
+
+function evalFill(row) {
+  return row.extraction_confidence > 0.3 ? (evalColour[row.eval_accessibility] ?? '#e2e8f0') : '#f1f5f9';
+}
+function evalSt(row) {
+  return row.extraction_confidence > 0.3 ? (evalStroke[row.eval_accessibility] ?? '#cbd5e1') : '#e2e8f0';
+}
+
+const pillMeta = {
+  ACTIVE:            { css: 'pill-active',      label: 'ACTIVE' },
+  OUTDATED:          { css: 'pill-outdated',     label: 'OUTDATED' },
+  MISSING:           { css: 'pill-missing',      label: 'MISSING' },
+  STRUCTURED_TABLES: { css: 'pill-structured',   label: 'STRUCTURED' },
+  NARRATIVE_BLOCKS:  { css: 'pill-narrative',    label: 'NARRATIVE' },
+  CLOSED:            { css: 'pill-closed',        label: 'CLOSED' },
+  POSSIBLE:          { css: 'pill-possible',     label: 'POSSIBLE' },
+  AWARDS_ONLY:       { css: 'pill-awards-only',  label: 'AWARDS ONLY' },
+  EVAL_ONLY:         { css: 'pill-eval-only',    label: 'EVAL ONLY' },
+  NEITHER:           { css: 'pill-neither',      label: 'NEITHER' },
+};
+
+function makePill(val) {
+  const m = pillMeta[val];
+  return m ? `<span class="pill ${m.css}">${m.label}</span>` : `<span class="pill pill-missing">${val}</span>`;
+}
+
+let sortKey = 'borough_name', sortDir = 1, filterVal = 'all', activeId = null;
+
+function renderTable() {
+  const tbody = document.getElementById('table-body');
+  if (!tbody) return;
+  let rows = filterVal === 'all' ? [...coverageRows] : coverageRows.filter(r => r.eval_accessibility === filterVal);
+  rows.sort((a, b) => {
+    const av = a[sortKey] ?? '', bv = b[sortKey] ?? '';
+    return av < bv ? -sortDir : av > bv ? sortDir : 0;
+  });
+  tbody.innerHTML = rows.map(r => {
+    const links = [];
+    if (r.grantnav_url) links.push(`<a href="${r.grantnav_url}" target="_blank">GrantNav</a>`);
+    if (r.democracy_url) links.push(`<a href="${r.democracy_url}" target="_blank">Democracy</a>`);
+    const panTag = r.entity_type === 'PAN_LONDON' ? ' <span style="font-size:0.65rem;color:var(--text-muted);font-weight:400">(pan-London)</span>' : '';
+    return `<tr class="${r.id === activeId ? 'active-row' : ''}" onclick="showDetailFromRow('${r.id}')">
+      <td class="td-borough">${r.borough_name}${panTag}</td>
+      <td>${makePill(r.threesix_status)}</td>
+      <td>${makePill(r.eval_accessibility)}</td>
+      <td><span class="pill pill-missing">${r.reporting_cadence}</span></td>
+      <td>${makePill(r.award_eval_join)}</td>
+      <td class="td-confidence">${Math.round(r.extraction_confidence * 100)}%</td>
+      <td class="td-links">${links.join('')}</td>
+    </tr>`;
+  }).join('');
+}
+
+window.sortTable = function(key, th) {
+  if (sortKey === key) sortDir = -sortDir;
+  else { sortKey = key; sortDir = 1; }
+  document.querySelectorAll('.coverage-table th').forEach(el => el.classList.remove('sort-asc','sort-desc'));
+  th.classList.add(sortDir === 1 ? 'sort-asc' : 'sort-desc');
+  renderTable();
+};
+
+window.setFilter = function(val, btn) {
+  filterVal = val;
+  document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  renderTable();
+  if (mapReady) renderMapColours();
+};
+
+window.showDetailFromRow = function(id) {
+  const row = coverageRows.find(r => r.id === id);
+  if (!row) return;
+  activeId = id;
+  renderDetailPanel(row);
+  renderTable();
+};
+
+window.showDetail = function(btn) {
+  try {
+    const row = JSON.parse(btn.getAttribute('data-borough').replace(/&quot;/g, '"'));
+    renderDetailPanel(row);
+  } catch(e) {}
+};
+
+window.closeDetail = function() {
+  document.getElementById('detail-panel').classList.remove('visible');
+  activeId = null;
+  renderTable();
+  document.querySelectorAll('#london-map path').forEach(p => p.setAttribute('stroke-width', '0.8'));
+};
+
+function renderDetailPanel(row) {
+  document.getElementById('dp-name').textContent = row.borough_name;
+  document.getElementById('dp-entity').textContent = row.entity_type === 'PAN_LONDON' ? 'Pan-London body' : `London Borough · ${row.id}`;
+  document.getElementById('dp-pills').innerHTML = [
+    makePill(row.threesix_status),
+    makePill(row.eval_accessibility),
+    makePill(row.award_eval_join),
+    `<span class="pill pill-missing">${row.reporting_cadence}</span>`,
+    `<span class="pill pill-missing">conf: ${Math.round(row.extraction_confidence * 100)}%</span>`,
+  ].join('');
+  document.getElementById('dp-notes').textContent = row.evidence_notes;
+  const links = [];
+  if (row.grantnav_url) links.push(`<a href="${row.grantnav_url}" target="_blank">↗ GrantNav</a>`);
+  if (row.democracy_url) links.push(`<a href="${row.democracy_url}" target="_blank">↗ Democracy portal</a>`);
+  document.getElementById('dp-links').innerHTML = links.join('');
+  document.getElementById('detail-panel').classList.add('visible');
+  document.getElementById('detail-panel').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+}
+
+// ── Map ─────────────────────────────────────────────────────
+let mapReady = false;
+const byOns = {};
+coverageRows.forEach(r => { if (r.ons_code) byOns[r.ons_code] = r; });
+
+async function initMap() {
+  const svg = document.getElementById('london-map');
+  if (!svg) return;
+  let geojson;
+  try {
+    const res = await fetch('/data/london-boroughs.geojson');
+    geojson = await res.json();
+  } catch(e) { return; }
+
+  let minLng=Infinity, maxLng=-Infinity, minLat=Infinity, maxLat=-Infinity;
+  geojson.features.forEach(f => eachCoord(f.geometry, ([lng,lat]) => {
+    if (lng<minLng) minLng=lng; if (lng>maxLng) maxLng=lng;
+    if (lat<minLat) minLat=lat; if (lat>maxLat) maxLat=lat;
+  }));
+
+  const W=800, H=520, PAD=20;
+  const scale = Math.min((W-PAD*2)/(maxLng-minLng), (H-PAD*2)/(maxLat-minLat));
+  const offX = PAD + ((W-PAD*2)-(maxLng-minLng)*scale)/2;
+  const offY = PAD + ((H-PAD*2)-(maxLat-minLat)*scale)/2;
+
+  function proj([lng,lat]) {
+    return [(lng-minLng)*scale+offX, H-((lat-minLat)*scale+offY)];
+  }
+  function ringToPath(ring) {
+    return ring.map((c,i) => { const [x,y]=proj(c); return `${i===0?'M':'L'}${x.toFixed(1)},${y.toFixed(1)}`; }).join(' ')+'Z';
+  }
+  function geomToPath(g) {
+    if (g.type==='Polygon') return g.coordinates.map(ringToPath).join(' ');
+    if (g.type==='MultiPolygon') return g.coordinates.flatMap(p=>p.map(ringToPath)).join(' ');
+    return '';
+  }
+
+  const tooltip = document.getElementById('map-tooltip');
+
+  geojson.features.forEach(feat => {
+    const ons = feat.properties.LAD13CD;
+    const name = feat.properties.LAD13NM;
+    const row = byOns[ons];
+    const d = geomToPath(feat.geometry);
+    if (!d) return;
+
+    const path = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+    path.setAttribute('d', d);
+    path.setAttribute('fill', row ? evalFill(row) : '#f1f5f9');
+    path.setAttribute('stroke', row ? evalSt(row) : '#e2e8f0');
+    path.setAttribute('stroke-width', '0.8');
+    path.setAttribute('data-ons', ons);
+    path.style.cursor = 'pointer';
+    path.style.transition = 'opacity 0.15s';
+
+    path.addEventListener('mouseenter', e => {
+      path.style.opacity = '0.75';
+      tooltip.style.display = 'block';
+      tooltip.innerHTML = `<strong>${name}</strong><br/>360G: ${row?.threesix_status ?? '?'} · Eval: ${row?.eval_accessibility ?? '?'}`;
+    });
+    path.addEventListener('mousemove', e => {
+      const r = document.getElementById('map-container').getBoundingClientRect();
+      tooltip.style.left = (e.clientX - r.left + 12) + 'px';
+      tooltip.style.top  = (e.clientY - r.top  - 10) + 'px';
+    });
+    path.addEventListener('mouseleave', () => {
+      path.style.opacity = '1';
+      tooltip.style.display = 'none';
+    });
+    path.addEventListener('click', () => {
+      if (!row) return;
+      document.querySelectorAll('#london-map path').forEach(p => p.setAttribute('stroke-width', '0.8'));
+      path.setAttribute('stroke-width', '2.5');
+      path.setAttribute('stroke', '#0f172a');
+      activeId = row.id;
+      renderDetailPanel(row);
+      renderTable();
+    });
+    svg.appendChild(path);
+  });
+
+  mapReady = true;
+  renderMapColours();
+}
+
+function renderMapColours() {
+  if (!mapReady) return;
+  const show = filterVal === 'all' ? null : filterVal;
+  document.querySelectorAll('#london-map path').forEach(path => {
+    const ons = path.getAttribute('data-ons');
+    const row = byOns[ons];
+    if (!row) return;
+    if (show && row.eval_accessibility !== show) {
+      path.setAttribute('fill', '#f1f5f9');
+      path.style.opacity = '0.4';
+    } else {
+      path.setAttribute('fill', evalFill(row));
+      path.style.opacity = '1';
+    }
+  });
+}
+
+function eachCoord(geom, fn) {
+  if (geom.type==='Polygon') geom.coordinates.forEach(r=>r.forEach(fn));
+  else if (geom.type==='MultiPolygon') geom.coordinates.forEach(p=>p.forEach(r=>r.forEach(fn)));
+}
+
+window.showView = function(view) {
+  document.getElementById('view-table').style.display = view === 'table' ? 'block' : 'none';
+  document.getElementById('view-map').style.display   = view === 'map'   ? 'block' : 'none';
+  document.getElementById('btn-table').classList.toggle('active', view === 'table');
+  document.getElementById('btn-map').classList.toggle('active',   view === 'map');
+  if (view === 'map' && !mapReady) initMap();
+};
+
+document.addEventListener('DOMContentLoaded', () => {
+  renderTable();
+  // Map loads lazily on first switch
+});
+</script>

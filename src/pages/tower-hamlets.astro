@@ -1,107 +1,50 @@
 ---
 import Layout from '../layouts/Layout.astro';
 ---
-<Layout title="Tower Hamlets" activePage="tower-hamlets" description="Layer 3 — Tower Hamlets MCGP deep dive. Quarterly grant performance data from Grants Determination Sub-Committee appendices.">
+<Layout title="Tower Hamlets" activePage="tower-hamlets">
+
+  <section style="background:var(--bg-subtle);border-bottom:1px solid var(--border);padding:2rem 0">
+    <div class="container">
+      <span class="section-label">Layer 3</span>
+      <h1 style="font-size:1.75rem">Tower Hamlets MCGP</h1>
+      <p style="max-width:560px;margin-top:0.5rem;font-size:0.9rem">
+        Mainstream Community Grants Programme — the highest-fidelity grant evaluation data in the L1 index.
+        Per-project RAG, ward-level geography, grant amounts, and officer notes published quarterly to Grants Determination Sub-Committee.
+      </p>
+    </div>
+  </section>
 
   <section class="section">
     <div class="container">
-      <div class="stub-content">
-        <div class="stub-badge">LAYER 3 — DEEP DIVE</div>
-        <h1>Tower Hamlets MCGP</h1>
-        <p>
-          Tower Hamlets' Mainstream Community Grants Programme is the highest-fidelity grant evaluation data in the L1 index:
-          per-project RAG, geography (ward-level), grant amounts, and officer notes published quarterly to Grants Determination Sub-Committee.
-        </p>
+      <div class="stub-badge">L3 deep dive — in progress</div>
 
-        <div class="stub-cards">
-          <div class="stub-card highlight">
-            <div class="stub-card-tag">Current prototype</div>
-            <p>The Grant Health Registry — interactive project map and scrollytelling narrative built from MCGP Appendix 3 PDFs.</p>
-            <a href="https://hudaa.dev/experiments/grant-health" target="_blank" class="stub-link">View Grant Health Registry →</a>
-          </div>
-          <div class="stub-card">
-            <div class="stub-card-tag">L3 data planned</div>
-            <p>Structured per-project outcomes, theme spend, ward distribution, and longitudinal trend across quarterly cycles.</p>
-          </div>
+      <div class="stub-cards">
+        <div class="stub-card highlight">
+          <div class="stub-card-tag">Current prototype</div>
+          <p>The Grant Health Registry — interactive project map and scrollytelling narrative built from MCGP Appendix 3 PDFs.</p>
+          <a href="https://hudaa.dev/experiments/grant-health" target="_blank" class="stub-link">View Grant Health Registry →</a>
         </div>
+        <div class="stub-card">
+          <div class="stub-card-tag">L3 planned</div>
+          <p>Structured per-project outcomes, theme spend, ward distribution, and longitudinal trend across quarterly cycles.</p>
+        </div>
+      </div>
 
-        <div class="stub-meta">
-          <div class="stub-meta-row">
-            <span class="stub-meta-label">Source</span>
-            <span>GDSC Appendix 3 PDFs · <a href="https://democracy.towerhamlets.gov.uk/ieListMeetings.aspx?CId=585" target="_blank">democracy.towerhamlets.gov.uk</a></span>
-          </div>
-          <div class="stub-meta-row">
-            <span class="stub-meta-label">Status</span>
-            <span>EVAL_ONLY — no 360Giving award publish. Project IDs (8xxx/9xxx) stable. Join feasibility: HIGH within corpus.</span>
-          </div>
-          <div class="stub-meta-row">
-            <span class="stub-meta-label">Cadence</span>
-            <span>Quarterly constitutional reporting (Mar / Jun / Sep / Dec)</span>
-          </div>
+      <div class="stub-meta">
+        <div class="stub-meta-row">
+          <span class="stub-meta-label">Source</span>
+          <span>GDSC Appendix 3 PDFs · <a href="https://democracy.towerhamlets.gov.uk/ieListMeetings.aspx?CId=585" target="_blank">democracy.towerhamlets.gov.uk</a></span>
+        </div>
+        <div class="stub-meta-row">
+          <span class="stub-meta-label">Status</span>
+          <span>EVAL_ONLY — no 360Giving award publish. Project IDs (8xxx/9xxx) stable. Join feasibility: HIGH within corpus.</span>
+        </div>
+        <div class="stub-meta-row">
+          <span class="stub-meta-label">Cadence</span>
+          <span>Quarterly constitutional reporting (Mar / Jun / Sep / Dec)</span>
         </div>
       </div>
     </div>
   </section>
 
 </Layout>
-
-<style>
-.stub-content {
-  max-width: 660px;
-  padding: 4rem 0;
-}
-.stub-content h1 { margin-bottom: 1rem; }
-.stub-content > p { color: var(--text-secondary); font-size: 0.95rem; margin-bottom: 2rem; line-height: 1.7; }
-
-.stub-cards {
-  display: grid;
-  gap: 1rem;
-  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-  margin-bottom: 2rem;
-}
-
-.stub-card {
-  background: var(--bg-card);
-  border: 1px solid var(--border);
-  border-radius: var(--radius-lg);
-  padding: 1.25rem;
-}
-.stub-card.highlight {
-  border-color: var(--teal-700);
-  background: rgba(13,148,136,0.05);
-}
-.stub-card-tag {
-  font-family: var(--font-mono);
-  font-size: 0.7rem;
-  color: var(--teal-400);
-  letter-spacing: 0.05em;
-  text-transform: uppercase;
-  margin-bottom: 0.6rem;
-}
-.stub-card p { font-size: 0.82rem; color: var(--text-secondary); margin-bottom: 0.75rem; }
-.stub-link { font-size: 0.8rem; color: var(--teal-400); font-weight: 500; }
-
-.stub-meta {
-  background: var(--bg-card);
-  border: 1px solid var(--border);
-  border-radius: var(--radius-lg);
-  overflow: hidden;
-}
-.stub-meta-row {
-  display: grid;
-  grid-template-columns: 100px 1fr;
-  gap: 1rem;
-  padding: 0.75rem 1rem;
-  font-size: 0.82rem;
-  border-bottom: 1px solid var(--border);
-}
-.stub-meta-row:last-child { border-bottom: none; }
-.stub-meta-label {
-  font-size: 0.7rem;
-  font-weight: 600;
-  color: var(--text-muted);
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
-  padding-top: 0.1rem;
-}
-</style>

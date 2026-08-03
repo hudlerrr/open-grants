@@ -1,105 +1,110 @@
 ---
 import Layout from '../layouts/Layout.astro';
 ---
-<Layout title="Method" activePage="method" description="How the Open Grants coverage index was scored — field definitions, confidence methodology, and known gaps.">
+<Layout title="Method" activePage="method">
+
+  <section style="background:var(--bg-subtle);border-bottom:1px solid var(--border);padding:2rem 0">
+    <div class="container">
+      <span class="section-label">Scoring definitions</span>
+      <h1 style="font-size:1.75rem">How we scored</h1>
+      <p style="max-width:560px;margin-top:0.5rem;font-size:0.9rem">
+        Layer 1 is a coverage scan, not a full audit. Each row carries a confidence score (0–1).
+        Rows at ≤ 0.30 are defaults — the borough was not scanned and should be treated as unmeasured.
+        Scan: 360Giving registry + council democracy portal + GrantNav + committee PDFs where accessible.
+      </p>
+    </div>
+  </section>
 
   <section class="section">
     <div class="container">
-      <div class="hero-eyebrow mono">Scoring definitions</div>
-      <h1>How we scored</h1>
-      <p class="method-intro">
-        Layer 1 is a light scan, not a full audit. Each row has a confidence score (0–1); rows with confidence ≤ 0.30 are defaults and should be treated as unmeasured.
-        Scan method: 360Giving registry search + council democracy portal + GrantNav org page + grant committee PDFs where publicly accessible.
-        W1 scan completed Jul 2026.
-      </p>
 
       <div class="method-grid">
 
         <div class="method-card">
           <h3>threesix_status</h3>
-          <p style="font-size:0.82rem;color:var(--text-secondary);margin-bottom:0.75rem">
-            Whether the <em>council itself</em> publishes its grant award data to the 360Giving open data registry. Appearing on GrantNav as a <em>recipient</em> does not count.
+          <p style="font-size:0.81rem;color:var(--text-secondary);margin-bottom:0.75rem">
+            Whether the <em>council itself</em> publishes its award data to 360Giving. Appearing on GrantNav as a <em>recipient</em> does not count.
           </p>
           <div class="method-values">
             <div class="method-value"><span class="pill pill-active">ACTIVE</span><p>Published within the last 12 months</p></div>
-            <div class="method-value"><span class="pill pill-outdated">OUTDATED</span><p>Has published before; most recent file >12 months old</p></div>
+            <div class="method-value"><span class="pill pill-outdated">OUTDATED</span><p>Has published before; most recent file &gt;12 months old</p></div>
             <div class="method-value"><span class="pill pill-missing">MISSING</span><p>No publisher profile found</p></div>
           </div>
         </div>
 
         <div class="method-card">
           <h3>eval_accessibility</h3>
-          <p style="font-size:0.82rem;color:var(--text-secondary);margin-bottom:0.75rem">
-            Format of publicly available grant performance data (not award decisions — what happened after funding).
+          <p style="font-size:0.81rem;color:var(--text-secondary);margin-bottom:0.75rem">
+            Format of publicly available grant performance data — what happened after funding, not award decisions.
           </p>
           <div class="method-values">
-            <div class="method-value"><span class="pill pill-structured">STRUCTURED</span><p>Per-project rows with machine-extractable fields (RAG, amount, org name). Hybrid narrative+RAG counts if one block per funded entity.</p></div>
-            <div class="method-value"><span class="pill pill-narrative">NARRATIVE</span><p>Performance described in prose or aggregate summary, not structured per-project</p></div>
-            <div class="method-value"><span class="pill pill-closed">CLOSED</span><p>No public performance trail found in this scan</p></div>
+            <div class="method-value"><span class="pill pill-structured">STRUCTURED</span><p>Per-project rows with machine-extractable fields (RAG, amount, org name)</p></div>
+            <div class="method-value"><span class="pill pill-narrative">NARRATIVE</span><p>Performance in prose or aggregate, not structured per-project</p></div>
+            <div class="method-value"><span class="pill pill-closed">CLOSED</span><p>No public performance trail found</p></div>
           </div>
         </div>
 
         <div class="method-card">
           <h3>award_eval_join</h3>
-          <p style="font-size:0.82rem;color:var(--text-secondary);margin-bottom:0.75rem">
-            Whether the award layer (360Giving) and the evaluation layer can be linked. This is the core Data Capacity Gap indicator.
+          <p style="font-size:0.81rem;color:var(--text-secondary);margin-bottom:0.75rem">
+            Whether the award layer (360Giving) and the eval layer can be linked. This is the core Data Capacity Gap indicator.
           </p>
           <div class="method-values">
-            <div class="method-value"><span class="pill pill-possible">POSSIBLE</span><p>Both layers exist and identifiers (org name / charity number) could link them</p></div>
-            <div class="method-value"><span class="pill pill-awards-only">AWARDS ONLY</span><p>Awards published; no public evaluation layer</p></div>
-            <div class="method-value"><span class="pill pill-eval-only">EVAL ONLY</span><p>Evaluation published; no 360Giving award layer</p></div>
+            <div class="method-value"><span class="pill pill-possible">POSSIBLE</span><p>Both layers exist and identifiers could link them</p></div>
+            <div class="method-value"><span class="pill pill-awards-only">AWARDS ONLY</span><p>Awards published; no public eval layer</p></div>
+            <div class="method-value"><span class="pill pill-eval-only">EVAL ONLY</span><p>Eval published; no 360Giving award layer</p></div>
             <div class="method-value"><span class="pill pill-neither">NEITHER</span><p>Neither layer found publicly</p></div>
           </div>
         </div>
 
         <div class="method-card">
           <h3>reporting_cadence</h3>
-          <p style="font-size:0.82rem;color:var(--text-secondary);margin-bottom:0.75rem">
-            Frequency of <em>public performance reporting</em> to a council committee or public register. Not the cadence of award decisions.
+          <p style="font-size:0.81rem;color:var(--text-secondary);margin-bottom:0.75rem">
+            Frequency of <em>public performance reporting</em> to committee or public register.
           </p>
           <div class="method-values">
-            <div class="method-value"><span class="pill pill-missing" style="font-size:0.65rem">QUARTERLY</span><p>Constitutional / standing committee item every ~3 months</p></div>
-            <div class="method-value"><span class="pill pill-missing" style="font-size:0.65rem">ANNUALLY</span><p>Annual grant round report or end-of-year review</p></div>
-            <div class="method-value"><span class="pill pill-missing" style="font-size:0.65rem">AD_HOC</span><p>Appears in committee papers but without regular scheduled slots</p></div>
-            <div class="method-value"><span class="pill pill-missing" style="font-size:0.65rem">NONE</span><p>No public performance reporting cadence found</p></div>
+            <div class="method-value"><span class="pill pill-missing">QUARTERLY</span><p>Constitutional committee item every ~3 months</p></div>
+            <div class="method-value"><span class="pill pill-missing">ANNUALLY</span><p>Annual grant round report</p></div>
+            <div class="method-value"><span class="pill pill-missing">AD_HOC</span><p>Appears in papers without regular scheduled slots</p></div>
+            <div class="method-value"><span class="pill pill-missing">NONE</span><p>No public reporting cadence found</p></div>
           </div>
         </div>
 
         <div class="method-card">
           <h3>join_feasibility</h3>
-          <p style="font-size:0.82rem;color:var(--text-secondary);margin-bottom:0.75rem">
-            Quality of identifiers <em>inside</em> public evaluation documents — how easily could eval data be parsed and matched to known funded organisations?
+          <p style="font-size:0.81rem;color:var(--text-secondary);margin-bottom:0.75rem">
+            Quality of identifiers inside public eval documents — how easily could eval data be parsed and matched?
           </p>
           <div class="method-values">
             <div class="method-value"><span class="pill pill-active">HIGH</span><p>Stable internal IDs + formal org names (e.g. TH 8xxx/9xxx project IDs)</p></div>
-            <div class="method-value"><span class="pill pill-outdated">MEDIUM</span><p>Formal names present; some ambiguity without charity numbers</p></div>
-            <div class="method-value"><span class="pill pill-missing">LOW</span><p>No public eval layer, or names too informal to match confidently</p></div>
+            <div class="method-value"><span class="pill pill-outdated">MEDIUM</span><p>Formal names present; some ambiguity</p></div>
+            <div class="method-value"><span class="pill pill-missing">LOW</span><p>No public eval, or names too informal to match</p></div>
           </div>
         </div>
 
         <div class="method-card">
           <h3>Confidence score</h3>
-          <p style="font-size:0.82rem;color:var(--text-secondary);margin-bottom:0.75rem">
-            0.00–1.00 reflecting scan depth. Rows ≤ 0.30 are defaults for unscanned boroughs.
+          <p style="font-size:0.81rem;color:var(--text-secondary);margin-bottom:0.75rem">
+            0.00–1.00. Rows at ≤ 0.30 are defaults for unscanned boroughs.
           </p>
           <div class="method-values">
-            <div class="method-value"><span class="pill pill-active">0.85–1.0</span><p>Committee PDFs read; data directly observed</p></div>
+            <div class="method-value"><span class="pill pill-active">0.85+</span><p>Committee PDFs read; data directly observed</p></div>
             <div class="method-value"><span class="pill pill-outdated">0.55–0.84</span><p>Web search + landing pages; some PDFs checked</p></div>
             <div class="method-value"><span class="pill pill-missing">0.31–0.54</span><p>Light web search only; limited evidence</p></div>
-            <div class="method-value"><span class="pill pill-neither">≤ 0.30</span><p>Default — not scanned; treat as unmeasured</p></div>
+            <div class="method-value"><span class="pill pill-neither">≤ 0.30</span><p>Default — not scanned</p></div>
           </div>
         </div>
 
       </div>
 
       <div class="method-note">
-        <h3>Known gaps and caveats</h3>
+        <h3>Caveats</h3>
         <ul>
-          <li>~15 boroughs are defaults only — they were not light-scanned in W1. Do not treat them as measured MISSING/CLOSED.</li>
-          <li><strong>Tower Hamlets STRUCTURED_TABLES + join HIGH</strong> refers to join quality <em>within</em> the eval corpus (stable IDs), not to joining with a 360Giving award file (there isn't one). <code>award_eval_join = EVAL_ONLY</code> captures this.</li>
-          <li>RBKC quarterly cadence is claimed in the VSSF FAQ; per-project committee appendix not confirmed — confidence 0.55.</li>
-          <li>GLA is ACTIVE on 360Giving for its full grant portfolio; the VCS community grants modelled here may differ.</li>
-          <li>London Councils and GLA are not ONS boroughs; they appear on the dashboard as pan-London callouts, not map cells.</li>
+          <li>~15 boroughs are defaults — treat them as unmeasured, not confirmed MISSING/CLOSED.</li>
+          <li><strong>Tower Hamlets join HIGH</strong> refers to within-eval corpus matching, not 360Giving join. <code>award_eval_join = EVAL_ONLY</code> captures this explicitly.</li>
+          <li>RBKC quarterly cadence is claimed in the VSSF FAQ; per-project appendix not confirmed — confidence 0.55.</li>
+          <li>GLA is ACTIVE for its full grant portfolio; VCS community grants modelled here may differ.</li>
+          <li>London Councils and GLA are pan-London bodies — they appear as callouts, not map cells.</li>
         </ul>
       </div>
 
@@ -109,46 +114,16 @@ import Layout from '../layouts/Layout.astro';
 </Layout>
 
 <style>
-.hero-eyebrow {
-  font-size: 0.75rem;
-  letter-spacing: 0.08em;
-  color: var(--teal-400);
-  text-transform: uppercase;
-  margin-bottom: 1rem;
-  display: block;
-}
-
-.method-intro {
-  color: var(--text-secondary);
-  max-width: 680px;
-  margin: 1rem 0 2.5rem;
-  font-size: 0.92rem;
-  line-height: 1.7;
-}
-
 .method-note {
-  background: var(--bg-card);
+  background: var(--bg-subtle);
   border: 1px solid var(--border);
   border-radius: var(--radius-lg);
   padding: 1.5rem;
-  margin-top: 2rem;
+  margin-top: 1.5rem;
   font-size: 0.82rem;
 }
-.method-note h3 {
-  font-size: 0.8rem;
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
-  color: var(--text-muted);
-  margin-bottom: 1rem;
-  font-weight: 600;
-}
-.method-note ul { padding-left: 1.25rem; color: var(--text-secondary); }
-.method-note li { margin-bottom: 0.5rem; line-height: 1.6; }
-.method-note code {
-  font-family: var(--font-mono);
-  font-size: 0.78rem;
-  background: rgba(255,255,255,0.05);
-  padding: 0.1rem 0.3rem;
-  border-radius: 3px;
-}
+.method-note h3 { font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--text-muted); margin-bottom: 0.75rem; font-weight: 600; }
+.method-note ul { padding-left: 1.1rem; color: var(--text-secondary); }
+.method-note li { margin-bottom: 0.45rem; line-height: 1.6; }
+.method-note code { font-family: var(--font-mono); font-size: 0.76rem; background: var(--border); padding: 0.1rem 0.3rem; border-radius: 3px; }
 </style>

@@ -1,66 +1,37 @@
 ---
 import Layout from '../layouts/Layout.astro';
 ---
-<Layout title="Pan-London" activePage="london-councils" description="Layer 2 — Pan-London grant bodies: London Councils, GLA, and thematic funders. Coming soon.">
+<Layout title="Pan-London" activePage="london-councils">
+
+  <section style="background:var(--bg-subtle);border-bottom:1px solid var(--border);padding:2rem 0">
+    <div class="container">
+      <span class="section-label">Layer 2</span>
+      <h1 style="font-size:1.75rem">Pan-London grant bodies</h1>
+      <p style="max-width:540px;margin-top:0.5rem;font-size:0.9rem">Deep-dive into London Councils Grants Programme, GLA funding, and thematic pan-London funders — how their award and evaluation cycles interact across boroughs.</p>
+    </div>
+  </section>
 
   <section class="section">
     <div class="container">
-      <div class="stub-content">
-        <div class="stub-badge">LAYER 2 — PAN-LONDON</div>
-        <h1>London-wide grant bodies</h1>
-        <p>Deep-dive into London Councils Grants Programme, GLA funding, and thematic pan-London funders — how their award and evaluation cycles interact across boroughs.</p>
+      <div class="stub-badge">Coming — L2</div>
 
-        <div class="stub-cards">
-          <div class="stub-card">
-            <div class="stub-card-tag">London Councils</div>
-            <p>Grants Committee quarterly packs (Mar / Jul / Nov). ~14–16 pan-London projects. RAG methodology at 80/55 thresholds. 2026–30 prospectus commits to a public portal.</p>
-            <a href="https://www.londoncouncils.gov.uk/grants-committee" target="_blank" class="stub-link">Grants Committee →</a>
-          </div>
-          <div class="stub-card">
-            <div class="stub-card-tag">GLA</div>
-            <p>Active 360Giving publisher with quarterly drops. Award layer is open; no VCS-style RAG evaluation appendix found in current scan.</p>
-            <a href="https://grantnav.threesixtygiving.org/org/GB-LAE-GLA" target="_blank" class="stub-link">GrantNav →</a>
-          </div>
+      <div class="stub-cards">
+        <div class="stub-card highlight">
+          <div class="stub-card-tag">London Councils</div>
+          <p>Grants Committee packs (Mar / Jul / Nov). ~14–16 pan-London projects. RAG methodology at 80/55 thresholds. 2026–30 prospectus commits to a public portal.</p>
+          <a href="https://www.londoncouncils.gov.uk/grants-committee" target="_blank" class="stub-link">Grants Committee →</a>
         </div>
-
-        <p style="margin-top:2rem;font-size:0.8rem;color:var(--text-muted)">
-          L2 will include comparative analysis of multi-borough grant outcomes vs borough-level data. ETA after L1 validation.
-        </p>
+        <div class="stub-card">
+          <div class="stub-card-tag">GLA</div>
+          <p>Active 360Giving publisher with quarterly drops. Award layer is open; no VCS-style RAG evaluation appendix found in current scan.</p>
+          <a href="https://grantnav.threesixtygiving.org/org/GB-LAE-GLA" target="_blank" class="stub-link">GrantNav →</a>
+        </div>
       </div>
+
+      <p style="margin-top:2rem;font-size:0.82rem;color:var(--text-muted)">
+        L2 will include comparative analysis of multi-borough grant outcomes vs borough-level data.
+      </p>
     </div>
   </section>
 
 </Layout>
-
-<style>
-.stub-content {
-  max-width: 640px;
-  padding: 4rem 0;
-}
-.stub-content h1 { margin-bottom: 1rem; }
-.stub-content > p { color: var(--text-secondary); font-size: 0.95rem; margin-bottom: 2rem; }
-
-.stub-cards {
-  display: grid;
-  gap: 1rem;
-  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-}
-
-.stub-card {
-  background: var(--bg-card);
-  border: 1px solid var(--border);
-  border-radius: var(--radius-lg);
-  padding: 1.25rem;
-}
-
-.stub-card-tag {
-  font-family: var(--font-mono);
-  font-size: 0.7rem;
-  color: var(--teal-400);
-  letter-spacing: 0.05em;
-  text-transform: uppercase;
-  margin-bottom: 0.6rem;
-}
-.stub-card p { font-size: 0.82rem; color: var(--text-secondary); margin-bottom: 0.75rem; }
-.stub-link { font-size: 0.8rem; color: var(--teal-400); }
-</style>
