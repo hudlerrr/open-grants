@@ -1,0 +1,160 @@
+{
+  "generatedAt": "2026-08-09T10:34:02.009Z",
+  "programme": "Mayor's Community Grants Programme",
+  "borough": "Tower Hamlets",
+  "totalProjects": 111,
+  "totalAmountGbp": 11960000,
+  "periods": [
+    {
+      "id": "nov23-mar24",
+      "label": "Nov 2023 – Mar 2024",
+      "shortLabel": "Nov 23",
+      "type": "initial_5_month"
+    },
+    {
+      "id": "apr24-jun24",
+      "label": "Apr – Jun 2024",
+      "shortLabel": "Apr 24",
+      "type": "quarterly"
+    },
+    {
+      "id": "jul24-sep24",
+      "label": "Jul – Sep 2024",
+      "shortLabel": "Jul 24",
+      "type": "quarterly"
+    },
+    {
+      "id": "oct24-dec24",
+      "label": "Oct – Dec 2024",
+      "shortLabel": "Oct 24",
+      "type": "quarterly"
+    },
+    {
+      "id": "jan25-mar25",
+      "label": "Jan – Mar 2025",
+      "shortLabel": "Jan 25",
+      "type": "quarterly"
+    },
+    {
+      "id": "apr25-jun25",
+      "label": "Apr – Jun 2025",
+      "shortLabel": "Apr 25",
+      "type": "quarterly"
+    },
+    {
+      "id": "jul25-sep25",
+      "label": "Jul – Sep 2025",
+      "shortLabel": "Jul 25",
+      "type": "quarterly"
+    },
+    {
+      "id": "oct25-dec25",
+      "label": "Oct – Dec 2025",
+      "shortLabel": "Oct 25",
+      "type": "quarterly"
+    }
+  ],
+  "themes": [
+    {
+      "themeId": 1,
+      "label": "Tackling the Cost-of-Living Crisis",
+      "shortLabel": "Cost of living"
+    },
+    {
+      "themeId": 2,
+      "label": "Accelerate Education",
+      "shortLabel": "Education"
+    },
+    {
+      "themeId": 3,
+      "label": "Culture, Business, Jobs and Skills",
+      "shortLabel": "Culture & jobs"
+    },
+    {
+      "themeId": 4,
+      "label": "Invest in Public Services",
+      "shortLabel": "Public services"
+    },
+    {
+      "themeId": 5,
+      "label": "Empower Communities and Fight Crime",
+      "shortLabel": "Communities & safety"
+    }
+  ],
+  "parseStats": {
+    "nov23_mar24": {
+      "parsed": 110,
+      "rags": {
+        "green": 103,
+        "amber": 6,
+        "red": 1
+      }
+    },
+    "apr24_jun24": {
+      "parsed": 110,
+      "rags": {
+        "green": 106,
+        "amber": 3,
+        "red": 1
+      }
+    },
+    "jul24_sep24": {
+      "parsed": 109,
+      "rags": {
+        "green": 106,
+        "amber": 3,
+        "red": 0
+      }
+    },
+    "oct24_dec24": {
+      "parsed": 109,
+      "rags": {
+        "green": 108,
+        "amber": 1,
+        "red": 0
+      }
+    },
+    "jan25_mar25": {
+      "parsed": 109,
+      "rags": {
+        "green": 101,
+        "amber": 7,
+        "red": 1
+      }
+    },
+    "apr25_jun25": {
+      "parsed": 107,
+      "rags": {
+        "green": 99,
+        "amber": 8,
+        "red": 0
+      }
+    },
+    "jul25_sep25": {
+      "parsed": 107,
+      "rags": {
+        "green": 103,
+        "amber": 2,
+        "red": 2
+      }
+    },
+    "oct25_dec25": {
+      "parsed": 108,
+      "rags": {
+        "green": 101,
+        "amber": 5,
+        "red": 2
+      }
+    }
+  },
+  "sources": [
+    "notes/mcgp-tower-hamlets/mcgp-appendix3-nov23-mar24.txt",
+    "notes/mcgp-tower-hamlets/mcgp-appendix3-apr24-jun24.txt",
+    "notes/mcgp-tower-hamlets/mcgp-appendix3-jul24-sep24.txt",
+    "notes/mcgp-tower-hamlets/mcgp-appendix3-oct24-dec24.txt",
+    "notes/mcgp-tower-hamlets/mcgp-appendix3-jan25-mar25.txt",
+    "notes/mcgp-tower-hamlets/mcgp-appendix3-apr25-jun25.txt",
+    "notes/mcgp-tower-hamlets/mcgp-appendix3-jul25-sep25.txt",
+    "notes/mcgp-tower-hamlets/mcgp-appendix3-oct25-dec25.txt"
+  ]
+}

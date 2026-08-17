@@ -1,0 +1,695 @@
+[
+  {
+    "id": "01",
+    "grantId": "360G-LondonCouncils-01",
+    "org": "Shelter The National Campaign For Homeless People Limited",
+    "projectName": "STAR Partnership (Supporting Tenancies, Accommodation and Reconnections)",
+    "shortTitle": "STAR Partnership",
+    "priorityId": 1,
+    "serviceArea": "1.1",
+    "annualGrantGbp": 3706718,
+    "charityNumber": "263710",
+    "snapshots": {
+      "2024-03": {
+        "rag": "GREEN",
+        "officerNotes": "",
+        "progressExcerpt": "",
+        "status": "active"
+      },
+      "2024-07": {
+        "rag": "GREEN",
+        "officerNotes": "STAR Partnership, led by Shelter , has been successful in changing the London borough of Tower Hamlets hotel booking policy, for homeless applicants. Previously homeless applicants were required to present to council offices in the morning, with all their belongings, to rebook hotel places. This inc",
+        "progressExcerpt": "STAR Partnership, led by Shelter , has been successful in changing the London borough of Tower Hamlets hotel booking policy, for homeless applicants. Previously homeless applicants were required to present to council offices in the morning, with all their belongings, to rebook hotel places. This inc",
+        "status": "active"
+      },
+      "2024-11": {
+        "rag": "GREEN",
+        "officerNotes": "",
+        "progressExcerpt": "",
+        "status": "active"
+      },
+      "2025-03": {
+        "rag": "GREEN",
+        "officerNotes": "",
+        "progressExcerpt": "",
+        "status": "active"
+      },
+      "2025-07": {
+        "rag": "GREEN",
+        "officerNotes": "",
+        "progressExcerpt": "",
+        "status": "active"
+      },
+      "2025-11": {
+        "rag": "GREEN",
+        "officerNotes": "",
+        "progressExcerpt": "",
+        "status": "active"
+      }
+    }
+  },
+  {
+    "id": "03",
+    "grantId": "360G-LondonCouncils-03",
+    "org": "St Mungo Community Housing Association",
+    "projectName": "HARP Connect (Housing Advice, Resettlement and Prevention)",
+    "shortTitle": "HARP Connect",
+    "priorityId": 1,
+    "serviceArea": "1.1",
+    "annualGrantGbp": 1315749,
+    "charityNumber": "1149085",
+    "snapshots": {
+      "2024-03": {
+        "rag": "AMBER",
+        "officerNotes": "HARP Connect amber for consecutive quarters \u2014 tenancy sustainment and resettlement under target.",
+        "progressExcerpt": "HARP Connect amber for consecutive quarters \u2014 tenancy sustainment and resettlement under target.",
+        "status": "active"
+      },
+      "2024-07": {
+        "rag": "AMBER",
+        "officerNotes": "HARP Connect remains amber under an improvement plan.",
+        "progressExcerpt": "HARP Connect remains amber under an improvement plan.",
+        "status": "active"
+      },
+      "2024-11": {
+        "rag": "AMBER",
+        "officerNotes": "HARP Connect still amber; officers continuing enhanced monitoring.",
+        "progressExcerpt": "HARP Connect still amber; officers continuing enhanced monitoring.",
+        "status": "active"
+      },
+      "2025-03": {
+        "rag": "AMBER",
+        "officerNotes": "HARP Connect amber \u2014 long-running action plan; slight improvement noted.",
+        "progressExcerpt": "HARP Connect amber \u2014 long-running action plan; slight improvement noted.",
+        "status": "active"
+      },
+      "2025-07": {
+        "rag": "GREEN",
+        "officerNotes": "HARP Connect returned to Green after sustained improvement.",
+        "progressExcerpt": "HARP Connect returned to Green after sustained improvement.",
+        "status": "active"
+      },
+      "2025-11": {
+        "rag": "GREEN",
+        "officerNotes": "HARP Connect Green for a third successive quarter.",
+        "progressExcerpt": "HARP Connect Green for a third successive quarter.",
+        "status": "active"
+      }
+    }
+  },
+  {
+    "id": "02",
+    "grantId": "360G-LondonCouncils-02",
+    "org": "St Mungo Community Housing Association",
+    "projectName": "StreetLink London Advice Line",
+    "shortTitle": "StreetLink London Advice Line",
+    "priorityId": 1,
+    "serviceArea": "1.2",
+    "annualGrantGbp": 413021,
+    "charityNumber": "1149085",
+    "snapshots": {
+      "2024-03": {
+        "rag": "GREEN",
+        "officerNotes": "",
+        "progressExcerpt": "",
+        "status": "active"
+      },
+      "2024-07": {
+        "rag": "GREEN",
+        "officerNotes": "Streetlink London Advice Line) report that it successfully supported 67 clients to resolve their homelessness. It also saw a reduction in the number of local authorities inappropriately signposting priority need clients (e.g. families with dependent children) to its ser vice. Moreover, it re ports t",
+        "progressExcerpt": "Streetlink London Advice Line) report that it successfully supported 67 clients to resolve their homelessness. It also saw a reduction in the number of local authorities inappropriately signposting priority need clients (e.g. families with dependent children) to its ser vice. Moreover, it re ports t",
+        "status": "active"
+      },
+      "2024-11": {
+        "rag": "GREEN",
+        "officerNotes": "",
+        "progressExcerpt": "",
+        "status": "active"
+      },
+      "2025-03": {
+        "rag": "GREEN",
+        "officerNotes": "",
+        "progressExcerpt": "",
+        "status": "active"
+      },
+      "2025-07": {
+        "rag": "GREEN",
+        "officerNotes": "Streetlink London Advice line\u2019s overdelivery derives from several service improvements including improved partnership working, networking, collaboration, increased pathways for accessing accommodation and improved management of client expectations when negotiating stays with friends and family. Addi",
+        "progressExcerpt": "Streetlink London Advice line\u2019s overdelivery derives from several service improvements including improved partnership working, networking, collaboration, increased pathways for accessing accommodation and improved management of client expectations when negotiating stays with friends and family. Addi",
+        "status": "active"
+      },
+      "2025-11": {
+        "rag": "GREEN",
+        "officerNotes": "Streetlink London Advice line\u2019s over delivery derives from there being a high number of vulnerable clients, increased pathways for accessing accommodation a nd improved management of client expectations when negotiating stays with friends and family. Additionally, the project worked with a high numb",
+        "progressExcerpt": "Streetlink London Advice line\u2019s over delivery derives from there being a high number of vulnerable clients, increased pathways for accessing accommodation a nd improved management of client expectations when negotiating stays with friends and family. Additionally, the project worked with a high numb",
+        "status": "active"
+      }
+    }
+  },
+  {
+    "id": "04",
+    "grantId": "360G-LondonCouncils-04",
+    "org": "New Horizon Youth Centre",
+    "projectName": "London Youth Gateway (LYG)",
+    "shortTitle": "London Youth Gateway",
+    "priorityId": 1,
+    "serviceArea": "1.3",
+    "annualGrantGbp": 3756866,
+    "charityNumber": "276943",
+    "snapshots": {
+      "2024-03": {
+        "rag": "GREEN",
+        "officerNotes": "London Youth Gateway and sole project delivering in S ervice Area 1.3, has exceeded the +15 per cent performance tolerance. There has been overdelivery over several of the project\u2019s outcomes, in response to the increasing number of young people requiring housing and homelessness support, and interve",
+        "progressExcerpt": "London Youth Gateway and sole project delivering in S ervice Area 1.3, has exceeded the +15 per cent performance tolerance. There has been overdelivery over several of the project\u2019s outcomes, in response to the increasing number of young people requiring housing and homelessness support, and interve",
+        "status": "active"
+      },
+      "2024-07": {
+        "rag": "GREEN",
+        "officerNotes": "London Youth Gateway (LYG) project led by New Horizon Youth Centre reported 850, or 12 per cent of young people who have accessed their service since April 2022, declared a history of care experience 10. 2.7 London Councils funds organisations to deliver services across London and our monitoring ret",
+        "progressExcerpt": "London Youth Gateway (LYG) project led by New Horizon Youth Centre reported 850, or 12 per cent of young people who have accessed their service since April 2022, declared a history of care experience 10. 2.7 London Councils funds organisations to deliver services across London and our monitoring ret",
+        "status": "active"
+      },
+      "2024-11": {
+        "rag": "GREEN",
+        "officerNotes": "London Youth Gateway (LYG) project led by New Horizon Youth Centre reported 1032, or 11 per cent of young people who have accessed their service since April 2022, declared a history of care experience10. 2.7 London Councils funds organisations to deliver services across London and our monitoring ret",
+        "progressExcerpt": "London Youth Gateway (LYG) project led by New Horizon Youth Centre reported 1032, or 11 per cent of young people who have accessed their service since April 2022, declared a history of care experience10. 2.7 London Councils funds organisations to deliver services across London and our monitoring ret",
+        "status": "active"
+      },
+      "2025-03": {
+        "rag": "GREEN",
+        "officerNotes": "",
+        "progressExcerpt": "",
+        "status": "active"
+      },
+      "2025-07": {
+        "rag": "GREEN",
+        "officerNotes": "London Youth Gateway (LYG) project led by New Horizon Youth Centre reported 1,200, or 11 per cent of young people who have accessed their service since April 2022, declared a history of care experience 6. 6 \u201cCare Experienced\u201d for LYG reporting means: A young person who has had the support of a socia",
+        "progressExcerpt": "London Youth Gateway (LYG) project led by New Horizon Youth Centre reported 1,200, or 11 per cent of young people who have accessed their service since April 2022, declared a history of care experience 6. 6 \u201cCare Experienced\u201d for LYG reporting means: A young person who has had the support of a socia",
+        "status": "active"
+      },
+      "2025-11": {
+        "rag": "GREEN",
+        "officerNotes": "London Youth Gateway (LYG) project led by New Horizon Youth Centre reported 1,328, or 10 per cent of young people who have accessed their service since April 2022, declared a history of care experience.6 2.8 London Councils funds organisations to deliver services across London and our monitoring ret",
+        "progressExcerpt": "London Youth Gateway (LYG) project led by New Horizon Youth Centre reported 1,328, or 10 per cent of young people who have accessed their service since April 2022, declared a history of care experience.6 2.8 London Councils funds organisations to deliver services across London and our monitoring ret",
+        "status": "active"
+      }
+    }
+  },
+  {
+    "id": "05",
+    "grantId": "360G-LondonCouncils-05",
+    "org": "Homeless Link",
+    "projectName": "London PLUS (Pan-London Umbrella Support)",
+    "shortTitle": "London PLUS",
+    "priorityId": 1,
+    "serviceArea": "1.4",
+    "annualGrantGbp": 693509,
+    "charityNumber": "1089173",
+    "snapshots": {
+      "2024-03": {
+        "rag": "GREEN",
+        "officerNotes": "",
+        "progressExcerpt": "",
+        "status": "active"
+      },
+      "2024-07": {
+        "rag": "AMBER",
+        "officerNotes": "London PLUS amber this quarter.",
+        "progressExcerpt": "London PLUS amber this quarter.",
+        "status": "active"
+      },
+      "2024-11": {
+        "rag": "GREEN",
+        "officerNotes": "London Plus, the pan-London body that supports charities and community groups in London. Funding 4.10 L evels of funding for the recommended areas to fund are not proposed from the overall \u00a322.1 million four-year project funding at this stage. Funding levels will be considered during the development",
+        "progressExcerpt": "London Plus, the pan-London body that supports charities and community groups in London. Funding 4.10 L evels of funding for the recommended areas to fund are not proposed from the overall \u00a322.1 million four-year project funding at this stage. Funding levels will be considered during the development",
+        "status": "active"
+      },
+      "2025-03": {
+        "rag": "GREEN",
+        "officerNotes": "",
+        "progressExcerpt": "",
+        "status": "active"
+      },
+      "2025-07": {
+        "rag": "GREEN",
+        "officerNotes": "",
+        "progressExcerpt": "",
+        "status": "active"
+      },
+      "2025-11": {
+        "rag": "GREEN",
+        "officerNotes": "",
+        "progressExcerpt": "",
+        "status": "active"
+      }
+    }
+  },
+  {
+    "id": "06",
+    "grantId": "360G-LondonCouncils-06",
+    "org": "Against Violence and Abuse",
+    "projectName": "Healthy London, Healthy Relationships",
+    "shortTitle": "Healthy London, Healthy Relationships",
+    "priorityId": 2,
+    "serviceArea": "2.1",
+    "annualGrantGbp": 944987,
+    "charityNumber": "1134713",
+    "snapshots": {
+      "2024-03": {
+        "rag": "RED",
+        "officerNotes": "HLHR rated Red after the lead organisation went into administration.",
+        "progressExcerpt": "HLHR rated Red after the lead organisation went into administration.",
+        "status": "closed"
+      }
+    }
+  },
+  {
+    "id": "50",
+    "grantId": "360G-LondonCouncils-50",
+    "org": "Women's Resource Centre",
+    "projectName": "Ascent Prevention Project",
+    "shortTitle": "Ascent Prevention Project",
+    "priorityId": 2,
+    "serviceArea": "2.1",
+    "annualGrantGbp": 234365,
+    "charityNumber": "1070606",
+    "snapshots": {
+      "2024-07": {
+        "rag": "GREEN",
+        "officerNotes": "",
+        "progressExcerpt": "",
+        "status": "active"
+      },
+      "2024-11": {
+        "rag": "GREEN",
+        "officerNotes": "",
+        "progressExcerpt": "",
+        "status": "active"
+      },
+      "2025-03": {
+        "rag": "GREEN",
+        "officerNotes": "",
+        "progressExcerpt": "",
+        "status": "active"
+      },
+      "2025-07": {
+        "rag": "GREEN",
+        "officerNotes": "",
+        "progressExcerpt": "",
+        "status": "active"
+      },
+      "2025-11": {
+        "rag": "GREEN",
+        "officerNotes": "",
+        "progressExcerpt": "",
+        "status": "active"
+      }
+    }
+  },
+  {
+    "id": "07",
+    "grantId": "360G-LondonCouncils-07",
+    "org": "Galop",
+    "projectName": "LGBT+ Domestic Abuse Partnership",
+    "shortTitle": "LGBT+ Domestic Abuse Partnership",
+    "priorityId": 2,
+    "serviceArea": "2.2",
+    "annualGrantGbp": 642295,
+    "charityNumber": "1077384",
+    "snapshots": {
+      "2024-03": {
+        "rag": "GREEN",
+        "officerNotes": "",
+        "progressExcerpt": "",
+        "status": "active"
+      },
+      "2024-07": {
+        "rag": "GREEN",
+        "officerNotes": "",
+        "progressExcerpt": "",
+        "status": "active"
+      },
+      "2024-11": {
+        "rag": "GREEN",
+        "officerNotes": "",
+        "progressExcerpt": "",
+        "status": "active"
+      },
+      "2025-03": {
+        "rag": "GREEN",
+        "officerNotes": "",
+        "progressExcerpt": "",
+        "status": "active"
+      },
+      "2025-07": {
+        "rag": "GREEN",
+        "officerNotes": "",
+        "progressExcerpt": "",
+        "status": "active"
+      },
+      "2025-11": {
+        "rag": "GREEN",
+        "officerNotes": "",
+        "progressExcerpt": "",
+        "status": "active"
+      }
+    }
+  },
+  {
+    "id": "08",
+    "grantId": "360G-LondonCouncils-08",
+    "org": "Women and Girls Network",
+    "projectName": "Ascent Advice and Counselling Project",
+    "shortTitle": "Ascent Advice and Counselling",
+    "priorityId": 2,
+    "serviceArea": "2.2",
+    "annualGrantGbp": 5533157,
+    "charityNumber": "1150354",
+    "snapshots": {
+      "2024-03": {
+        "rag": "GREEN",
+        "officerNotes": "",
+        "progressExcerpt": "",
+        "status": "active"
+      },
+      "2024-07": {
+        "rag": "GREEN",
+        "officerNotes": "",
+        "progressExcerpt": "",
+        "status": "active"
+      },
+      "2024-11": {
+        "rag": "GREEN",
+        "officerNotes": "",
+        "progressExcerpt": "",
+        "status": "active"
+      },
+      "2025-03": {
+        "rag": "GREEN",
+        "officerNotes": "",
+        "progressExcerpt": "",
+        "status": "active"
+      },
+      "2025-07": {
+        "rag": "GREEN",
+        "officerNotes": "",
+        "progressExcerpt": "",
+        "status": "active"
+      },
+      "2025-11": {
+        "rag": "GREEN",
+        "officerNotes": "",
+        "progressExcerpt": "",
+        "status": "active"
+      }
+    }
+  },
+  {
+    "id": "09",
+    "grantId": "360G-LondonCouncils-09",
+    "org": "SignHealth",
+    "projectName": "SignHealth Deaf Domestic Abuse Service",
+    "shortTitle": "Deaf Domestic Abuse Service",
+    "priorityId": 2,
+    "serviceArea": "2.2",
+    "annualGrantGbp": 1047148,
+    "charityNumber": "1011056",
+    "snapshots": {
+      "2024-03": {
+        "rag": "GREEN",
+        "officerNotes": "",
+        "progressExcerpt": "",
+        "status": "active"
+      },
+      "2024-07": {
+        "rag": "GREEN",
+        "officerNotes": "",
+        "progressExcerpt": "",
+        "status": "active"
+      },
+      "2024-11": {
+        "rag": "GREEN",
+        "officerNotes": "",
+        "progressExcerpt": "",
+        "status": "active"
+      },
+      "2025-03": {
+        "rag": "GREEN",
+        "officerNotes": "",
+        "progressExcerpt": "",
+        "status": "active"
+      },
+      "2025-07": {
+        "rag": "GREEN",
+        "officerNotes": "Deaf Domestic Abuse Service delivered h ealthy relationships sessions to both clients and organisations across London. The project has also provided essential information to refuge services on the needs of Deaf clients. Additionally, a workshop on domestic abuse was given to the Jewish Deaf Associat",
+        "progressExcerpt": "Deaf Domestic Abuse Service delivered h ealthy relationships sessions to both clients and organisations across London. The project has also provided essential information to refuge services on the needs of Deaf clients. Additionally, a workshop on domestic abuse was given to the Jewish Deaf Associat",
+        "status": "active"
+      },
+      "2025-11": {
+        "rag": "GREEN",
+        "officerNotes": "Deaf Domestic Abuse Service with targeted, specialist services across the London boroughs. For example, in Tower Hamlets, project staff delivered a workshop on Honor based abuse. In Wandsworth, project staff also delivered a workshop to the deaf service user group on stalking and harassment. A works",
+        "progressExcerpt": "Deaf Domestic Abuse Service with targeted, specialist services across the London boroughs. For example, in Tower Hamlets, project staff delivered a workshop on Honor based abuse. In Wandsworth, project staff also delivered a workshop to the deaf service user group on stalking and harassment. A works",
+        "status": "active"
+      }
+    }
+  },
+  {
+    "id": "10",
+    "grantId": "360G-LondonCouncils-10",
+    "org": "Refuge",
+    "projectName": "Pan-London domestic and sexual violence helplines project",
+    "shortTitle": "Pan-London DSV Helplines",
+    "priorityId": 2,
+    "serviceArea": "2.3",
+    "annualGrantGbp": 1139673,
+    "charityNumber": "277424",
+    "snapshots": {
+      "2024-03": {
+        "rag": "GREEN",
+        "officerNotes": "Helplines Project, reported an increase in callers triggered by the ITV series about Jimmy Savile and also due to ritual abuse and suicide. 3.20 The London Refuges Data Collection Project, led by Women\u2019s Aid Federation reported that it is working with the Home Office, its member services and sector ",
+        "progressExcerpt": "Helplines Project, reported an increase in callers triggered by the ITV series about Jimmy Savile and also due to ritual abuse and suicide. 3.20 The London Refuges Data Collection Project, led by Women\u2019s Aid Federation reported that it is working with the Home Office, its member services and sector ",
+        "status": "active"
+      },
+      "2024-07": {
+        "rag": "GREEN",
+        "officerNotes": "",
+        "progressExcerpt": "",
+        "status": "active"
+      },
+      "2024-11": {
+        "rag": "GREEN",
+        "officerNotes": "",
+        "progressExcerpt": "",
+        "status": "active"
+      },
+      "2025-03": {
+        "rag": "GREEN",
+        "officerNotes": "",
+        "progressExcerpt": "",
+        "status": "active"
+      },
+      "2025-07": {
+        "rag": "GREEN",
+        "officerNotes": "Domestic and Sexual Violence Helplines P roject, led by Refuge, is requesting a reduction to the four -year figure of one of their outcomes - Number of people referred to refuge. 3.19 The four year figure was originally set at 2, 340 over four years. However during pre- agreement work, the grants te",
+        "progressExcerpt": "Domestic and Sexual Violence Helplines P roject, led by Refuge, is requesting a reduction to the four -year figure of one of their outcomes - Number of people referred to refuge. 3.19 The four year figure was originally set at 2, 340 over four years. However during pre- agreement work, the grants te",
+        "status": "active"
+      },
+      "2025-11": {
+        "rag": "GREEN",
+        "officerNotes": "",
+        "progressExcerpt": "",
+        "status": "active"
+      }
+    }
+  },
+  {
+    "id": "14",
+    "grantId": "360G-LondonCouncils-14",
+    "org": "Women's Aid Federation of England",
+    "projectName": "London Refuges Data Collection Project",
+    "shortTitle": "London Refuges Data Collection",
+    "priorityId": 2,
+    "serviceArea": "2.3",
+    "annualGrantGbp": 100000,
+    "charityNumber": "1054154",
+    "snapshots": {
+      "2024-03": {
+        "rag": "AMBER",
+        "officerNotes": "Women\u2019s Aid Refuges Data Collection amber \u2014 weak borough survey response.",
+        "progressExcerpt": "Women\u2019s Aid Refuges Data Collection amber \u2014 weak borough survey response.",
+        "status": "active"
+      },
+      "2024-07": {
+        "rag": "AMBER",
+        "officerNotes": "",
+        "progressExcerpt": "",
+        "status": "active"
+      },
+      "2024-11": {
+        "rag": "AMBER",
+        "officerNotes": "",
+        "progressExcerpt": "",
+        "status": "active"
+      },
+      "2025-03": {
+        "rag": "AMBER",
+        "officerNotes": "",
+        "progressExcerpt": "",
+        "status": "active"
+      },
+      "2025-07": {
+        "rag": "RED",
+        "officerNotes": "Refuges Data Collection rated Red after six consecutive amber quarters; borough engagement failed.",
+        "progressExcerpt": "Refuges Data Collection rated Red after six consecutive amber quarters; borough engagement failed.",
+        "status": "closed"
+      }
+    }
+  },
+  {
+    "id": "49",
+    "grantId": "360G-LondonCouncils-49",
+    "org": "Ashiana Network",
+    "projectName": "Ascent Specialist Refuge Partnership",
+    "shortTitle": "Ascent Specialist Refuge Partnership",
+    "priorityId": 2,
+    "serviceArea": "2.4",
+    "annualGrantGbp": 2520000,
+    "charityNumber": "1042440",
+    "snapshots": {
+      "2024-03": {
+        "rag": "GREEN",
+        "officerNotes": "",
+        "progressExcerpt": "",
+        "status": "active"
+      },
+      "2024-07": {
+        "rag": "GREEN",
+        "officerNotes": "",
+        "progressExcerpt": "",
+        "status": "active"
+      },
+      "2024-11": {
+        "rag": "GREEN",
+        "officerNotes": "",
+        "progressExcerpt": "",
+        "status": "active"
+      },
+      "2025-03": {
+        "rag": "GREEN",
+        "officerNotes": "",
+        "progressExcerpt": "",
+        "status": "active"
+      },
+      "2025-07": {
+        "rag": "GREEN",
+        "officerNotes": "ASCENT Specialist Refuge Partnership, continues to achieve positive results, with clients obtaining indefinite leave to remain ( ILR) and refugee status. Much of the casework continues to be extremely complex with matters that have required specialist advice. Project support has enabled clients to m",
+        "progressExcerpt": "ASCENT Specialist Refuge Partnership, continues to achieve positive results, with clients obtaining indefinite leave to remain ( ILR) and refugee status. Much of the casework continues to be extremely complex with matters that have required specialist advice. Project support has enabled clients to m",
+        "status": "active"
+      },
+      "2025-11": {
+        "rag": "GREEN",
+        "officerNotes": "Ascent Specialist Refuge partnership, led by Ashiana, has successfully delivered borough training on Honour based violence, forced marriage and female genital mutilation to Barnet Council staff. The project has also worked closely with several service providers including Hackney Children and Family ",
+        "progressExcerpt": "Ascent Specialist Refuge partnership, led by Ashiana, has successfully delivered borough training on Honour based violence, forced marriage and female genital mutilation to Barnet Council staff. The project has also worked closely with several service providers including Hackney Children and Family ",
+        "status": "active"
+      }
+    }
+  },
+  {
+    "id": "11",
+    "grantId": "360G-LondonCouncils-11",
+    "org": "Women's Resource Centre",
+    "projectName": "Ascent Support Services to Organisations",
+    "shortTitle": "Ascent Support Services to Organisations",
+    "priorityId": 2,
+    "serviceArea": "2.5",
+    "annualGrantGbp": 758088,
+    "charityNumber": "1070606",
+    "snapshots": {
+      "2024-03": {
+        "rag": "GREEN",
+        "officerNotes": "",
+        "progressExcerpt": "",
+        "status": "active"
+      },
+      "2024-07": {
+        "rag": "GREEN",
+        "officerNotes": "",
+        "progressExcerpt": "",
+        "status": "active"
+      },
+      "2024-11": {
+        "rag": "GREEN",
+        "officerNotes": "",
+        "progressExcerpt": "",
+        "status": "active"
+      },
+      "2025-03": {
+        "rag": "GREEN",
+        "officerNotes": "",
+        "progressExcerpt": "",
+        "status": "active"
+      },
+      "2025-07": {
+        "rag": "GREEN",
+        "officerNotes": "",
+        "progressExcerpt": "",
+        "status": "active"
+      },
+      "2025-11": {
+        "rag": "GREEN",
+        "officerNotes": "",
+        "progressExcerpt": "",
+        "status": "active"
+      }
+    }
+  },
+  {
+    "id": "12",
+    "grantId": "360G-LondonCouncils-12",
+    "org": "Asian Women's Resource Centre",
+    "projectName": "Ascent Ending Harmful Practices Partnership",
+    "shortTitle": "Ascent Ending Harmful Practices",
+    "priorityId": 2,
+    "serviceArea": "2.6",
+    "annualGrantGbp": 1234646,
+    "charityNumber": "1049058",
+    "snapshots": {
+      "2024-03": {
+        "rag": "GREEN",
+        "officerNotes": "",
+        "progressExcerpt": "",
+        "status": "active"
+      },
+      "2024-07": {
+        "rag": "GREEN",
+        "officerNotes": "",
+        "progressExcerpt": "",
+        "status": "active"
+      },
+      "2024-11": {
+        "rag": "GREEN",
+        "officerNotes": "",
+        "progressExcerpt": "",
+        "status": "active"
+      },
+      "2025-03": {
+        "rag": "GREEN",
+        "officerNotes": "",
+        "progressExcerpt": "",
+        "status": "active"
+      },
+      "2025-07": {
+        "rag": "GREEN",
+        "officerNotes": "",
+        "progressExcerpt": "",
+        "status": "active"
+      },
+      "2025-11": {
+        "rag": "GREEN",
+        "officerNotes": "",
+        "progressExcerpt": "",
+        "status": "active"
+      }
+    }
+  }
+]

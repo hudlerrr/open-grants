@@ -1,0 +1,26 @@
+{
+  "borough": "Tower Hamlets",
+  "wards": [
+    { "name": "Bethnal Green East", "lat": 51.527, "lng": -0.044 },
+    { "name": "Bethnal Green West", "lat": 51.526, "lng": -0.058 },
+    { "name": "Blackwall and Cubitt Town", "lat": 51.508, "lng": -0.016 },
+    { "name": "Bow East", "lat": 51.531, "lng": -0.02 },
+    { "name": "Bow West", "lat": 51.528, "lng": -0.03 },
+    { "name": "Bromley North", "lat": 51.524, "lng": -0.01 },
+    { "name": "Bromley South", "lat": 51.517, "lng": -0.012 },
+    { "name": "Island Gardens", "lat": 51.487, "lng": -0.008 },
+    { "name": "Lansbury", "lat": 51.515, "lng": -0.015 },
+    { "name": "Limehouse", "lat": 51.512, "lng": -0.038 },
+    { "name": "Mile End", "lat": 51.525, "lng": -0.042 },
+    { "name": "Poplar", "lat": 51.508, "lng": -0.015 },
+    { "name": "Shadwell", "lat": 51.512, "lng": -0.055 },
+    { "name": "St Katherine's and Wapping", "lat": 51.506, "lng": -0.065 },
+    { "name": "Stepney Green", "lat": 51.518, "lng": -0.048 },
+    { "name": "Whitechapel", "lat": 51.517, "lng": -0.06 },
+    { "name": "Spitalfields and Banglatown", "lat": 51.519, "lng": -0.075 },
+    { "name": "Weavers", "lat": 51.521, "lng": -0.067 },
+    { "name": "St Dunstan's", "lat": 51.514, "lng": -0.055 },
+    { "name": "St Peter's", "lat": 51.528, "lng": -0.052 },
+    { "name": "Canary Wharf", "lat": 51.505, "lng": -0.02 }
+  ]
+}

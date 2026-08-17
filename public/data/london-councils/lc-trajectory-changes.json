@@ -1,0 +1,38 @@
+[
+  {
+    "id": "03",
+    "org": "St Mungo Community Housing Association",
+    "fromPeriod": "2025-03",
+    "toPeriod": "2025-07",
+    "from": "AMBER",
+    "to": "GREEN",
+    "priorityId": 1
+  },
+  {
+    "id": "05",
+    "org": "Homeless Link",
+    "fromPeriod": "2024-03",
+    "toPeriod": "2024-07",
+    "from": "GREEN",
+    "to": "AMBER",
+    "priorityId": 1
+  },
+  {
+    "id": "05",
+    "org": "Homeless Link",
+    "fromPeriod": "2024-07",
+    "toPeriod": "2024-11",
+    "from": "AMBER",
+    "to": "GREEN",
+    "priorityId": 1
+  },
+  {
+    "id": "14",
+    "org": "Women's Aid Federation of England",
+    "fromPeriod": "2025-03",
+    "toPeriod": "2025-07",
+    "from": "AMBER",
+    "to": "RED",
+    "priorityId": 2
+  }
+]

@@ -1,0 +1,100 @@
+{
+  "towerHamlets": {
+    "programme": "Mayor's Community Grants Programme",
+    "committee": "Grants Determination Cabinet Sub-Committee",
+    "meetingsIndex": "https://democracy.towerhamlets.gov.uk/ieListMeetings.aspx?CId=585",
+    "packs": [
+      {
+        "id": "nov23-mar24",
+        "label": "Nov 2023 – Mar 2024",
+        "extract": "/data/sources/tower-hamlets/mcgp-appendix3-nov23-mar24.txt",
+        "official": "https://democracy.towerhamlets.gov.uk/ieListMeetings.aspx?CId=585"
+      },
+      {
+        "id": "apr24-jun24",
+        "label": "Apr – Jun 2024",
+        "extract": "/data/sources/tower-hamlets/mcgp-appendix3-apr24-jun24.txt",
+        "official": "https://democracy.towerhamlets.gov.uk/ieListDocuments.aspx?MeetingId=15361"
+      },
+      {
+        "id": "jul24-sep24",
+        "label": "Jul – Sep 2024",
+        "extract": "/data/sources/tower-hamlets/mcgp-appendix3-jul24-sep24.txt",
+        "official": "https://democracy.towerhamlets.gov.uk/ieListMeetings.aspx?CId=585"
+      },
+      {
+        "id": "oct24-dec24",
+        "label": "Oct – Dec 2024",
+        "extract": "/data/sources/tower-hamlets/mcgp-appendix3-oct24-dec24.txt",
+        "official": "https://democracy.towerhamlets.gov.uk/ieListDocuments.aspx?MID=15363"
+      },
+      {
+        "id": "jan25-mar25",
+        "label": "Jan – Mar 2025",
+        "extract": "/data/sources/tower-hamlets/mcgp-appendix3-jan25-mar25.txt",
+        "official": "https://democracy.towerhamlets.gov.uk/documents/g17192/Public%20reports%20pack%2018th-Feb-2026%2014.15%20Grants%20Determination%20Cabinet%20Sub-Committee.pdf?T=10"
+      },
+      {
+        "id": "apr25-jun25",
+        "label": "Apr – Jun 2025",
+        "extract": "/data/sources/tower-hamlets/mcgp-appendix3-apr25-jun25.txt",
+        "official": "https://democracy.towerhamlets.gov.uk/documents/g17192/Public%20reports%20pack%2018th-Feb-2026%2014.15%20Grants%20Determination%20Cabinet%20Sub-Committee.pdf?T=10"
+      },
+      {
+        "id": "jul25-sep25",
+        "label": "Jul – Sep 2025",
+        "extract": "/data/sources/tower-hamlets/mcgp-appendix3-jul25-sep25.txt",
+        "official": "https://democracy.towerhamlets.gov.uk/documents/g17192/Public%20reports%20pack%2018th-Feb-2026%2014.15%20Grants%20Determination%20Cabinet%20Sub-Committee.pdf?T=10"
+      },
+      {
+        "id": "oct25-dec25",
+        "label": "Oct – Dec 2025",
+        "extract": "/data/sources/tower-hamlets/mcgp-appendix3-oct25-dec25.txt",
+        "official": "https://democracy.towerhamlets.gov.uk/ieListMeetings.aspx?CId=585"
+      }
+    ]
+  },
+  "londonCouncils": {
+    "programme": "Pan-London Grants Programme 2022–26",
+    "committee": "London Councils Grants Committee",
+    "meetingsIndex": "https://www.londoncouncils.gov.uk/who-we-are/leadership-and-committees/committee-meetings/grants-committee-meetings",
+    "packs": [
+      {
+        "id": "2024-03",
+        "label": "Mar 2024",
+        "extract": "/data/sources/london-councils/gc-2024-03.txt",
+        "official": "https://www.londoncouncils.gov.uk/who-we-are/leadership-and-committees/committee-meetings/grants-committee-meetings"
+      },
+      {
+        "id": "2024-07",
+        "label": "Jul 2024",
+        "extract": "/data/sources/london-councils/gc-2024-07.txt",
+        "official": "https://www.londoncouncils.gov.uk/who-we-are/leadership-and-committees/committee-meetings/grants-committee-meetings"
+      },
+      {
+        "id": "2024-11",
+        "label": "Nov 2024",
+        "extract": "/data/sources/london-councils/gc-2024-11.txt",
+        "official": "https://www.londoncouncils.gov.uk/sites/default/files/2024-05/grants_committee_-_22_november_-_agenda_and_papers.pdf"
+      },
+      {
+        "id": "2025-03",
+        "label": "Mar 2025",
+        "extract": "/data/sources/london-councils/gc-2025-03.txt",
+        "official": "https://www.londoncouncils.gov.uk/who-we-are/leadership-and-committees/committee-meetings/grants-committee-meetings"
+      },
+      {
+        "id": "2025-07",
+        "label": "Jul 2025",
+        "extract": "/data/sources/london-councils/gc-2025-07.txt",
+        "official": "https://www.londoncouncils.gov.uk/who-we-are/leadership-and-committees/committee-meetings/grants-committee-meetings"
+      },
+      {
+        "id": "2025-11",
+        "label": "Nov 2025",
+        "extract": "/data/sources/london-councils/gc-2025-11.txt",
+        "official": "https://www.londoncouncils.gov.uk/sites/default/files/2025-11/grants_committee_26_november_-_agenda_and_papers.pdf"
+      }
+    ]
+  }
+}

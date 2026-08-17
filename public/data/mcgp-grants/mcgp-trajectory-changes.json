@@ -1,0 +1,470 @@
+[
+  {
+    "id": "8631",
+    "org": "Council Of Mosques - Tower",
+    "fromPeriod": "nov23-mar24",
+    "toPeriod": "apr24-jun24",
+    "from": "AMBER",
+    "to": "GREEN",
+    "themeId": 5
+  },
+  {
+    "id": "8632",
+    "org": "",
+    "fromPeriod": "apr25-jun25",
+    "toPeriod": "jul25-sep25",
+    "from": "GREEN",
+    "to": "RED",
+    "themeId": 4
+  },
+  {
+    "id": "8632",
+    "org": "",
+    "fromPeriod": "jul25-sep25",
+    "toPeriod": "oct25-dec25",
+    "from": "RED",
+    "to": "GREEN",
+    "themeId": 4
+  },
+  {
+    "id": "8644",
+    "org": "Platform Cricket (Tower Hamlets Youth",
+    "fromPeriod": "jul24-sep24",
+    "toPeriod": "oct24-dec24",
+    "from": "AMBER",
+    "to": "GREEN",
+    "themeId": 3
+  },
+  {
+    "id": "8644",
+    "org": "Platform Cricket (Tower Hamlets Youth",
+    "fromPeriod": "jan25-mar25",
+    "toPeriod": "apr25-jun25",
+    "from": "GREEN",
+    "to": "AMBER",
+    "themeId": 3
+  },
+  {
+    "id": "8644",
+    "org": "Platform Cricket (Tower Hamlets Youth",
+    "fromPeriod": "apr25-jun25",
+    "toPeriod": "jul25-sep25",
+    "from": "AMBER",
+    "to": "GREEN",
+    "themeId": 3
+  },
+  {
+    "id": "8652",
+    "org": "Quaker Social Action (BIA) Made of Money -",
+    "fromPeriod": "apr24-jun24",
+    "toPeriod": "jul24-sep24",
+    "from": "AMBER",
+    "to": "GREEN",
+    "themeId": 2
+  },
+  {
+    "id": "8663",
+    "org": "Positive East One-to-one counselling for",
+    "fromPeriod": "nov23-mar24",
+    "toPeriod": "apr24-jun24",
+    "from": "AMBER",
+    "to": "GREEN",
+    "themeId": 4
+  },
+  {
+    "id": "8663",
+    "org": "Positive East One-to-one counselling for",
+    "fromPeriod": "jan25-mar25",
+    "toPeriod": "apr25-jun25",
+    "from": "GREEN",
+    "to": "AMBER",
+    "themeId": 4
+  },
+  {
+    "id": "8663",
+    "org": "Positive East One-to-one counselling for",
+    "fromPeriod": "apr25-jun25",
+    "toPeriod": "jul25-sep25",
+    "from": "AMBER",
+    "to": "GREEN",
+    "themeId": 4
+  },
+  {
+    "id": "8663",
+    "org": "Positive East One-to-one counselling for",
+    "fromPeriod": "jul25-sep25",
+    "toPeriod": "oct25-dec25",
+    "from": "GREEN",
+    "to": "AMBER",
+    "themeId": 4
+  },
+  {
+    "id": "8678",
+    "org": "D'awatul Islam UK & Eire Ltd",
+    "fromPeriod": "oct24-dec24",
+    "toPeriod": "jan25-mar25",
+    "from": "GREEN",
+    "to": "AMBER",
+    "themeId": 5
+  },
+  {
+    "id": "8678",
+    "org": "D'awatul Islam UK & Eire Ltd",
+    "fromPeriod": "jan25-mar25",
+    "toPeriod": "apr25-jun25",
+    "from": "AMBER",
+    "to": "GREEN",
+    "themeId": 5
+  },
+  {
+    "id": "8722",
+    "org": "Account3 Ltd",
+    "fromPeriod": "jul25-sep25",
+    "toPeriod": "oct25-dec25",
+    "from": "GREEN",
+    "to": "RED",
+    "themeId": 5
+  },
+  {
+    "id": "8736",
+    "org": "Council Of Mosques - Tower",
+    "fromPeriod": "nov23-mar24",
+    "toPeriod": "apr24-jun24",
+    "from": "AMBER",
+    "to": "GREEN",
+    "themeId": 4
+  },
+  {
+    "id": "8738",
+    "org": "",
+    "fromPeriod": "oct24-dec24",
+    "toPeriod": "jan25-mar25",
+    "from": "GREEN",
+    "to": "AMBER",
+    "themeId": 5
+  },
+  {
+    "id": "8738",
+    "org": "",
+    "fromPeriod": "apr25-jun25",
+    "toPeriod": "jul25-sep25",
+    "from": "AMBER",
+    "to": "RED",
+    "themeId": 5
+  },
+  {
+    "id": "8738",
+    "org": "",
+    "fromPeriod": "jul25-sep25",
+    "toPeriod": "oct25-dec25",
+    "from": "RED",
+    "to": "AMBER",
+    "themeId": 5
+  },
+  {
+    "id": "8747",
+    "org": "",
+    "fromPeriod": "jan25-mar25",
+    "toPeriod": "apr25-jun25",
+    "from": "GREEN",
+    "to": "AMBER",
+    "themeId": 4
+  },
+  {
+    "id": "8747",
+    "org": "",
+    "fromPeriod": "apr25-jun25",
+    "toPeriod": "jul25-sep25",
+    "from": "AMBER",
+    "to": "GREEN",
+    "themeId": 4
+  },
+  {
+    "id": "8752",
+    "org": "Wapping Youth Services",
+    "fromPeriod": "jul25-sep25",
+    "toPeriod": "oct25-dec25",
+    "from": "GREEN",
+    "to": "AMBER",
+    "themeId": 3
+  },
+  {
+    "id": "8792",
+    "org": "Look Ahead Care and Support",
+    "fromPeriod": "oct24-dec24",
+    "toPeriod": "jan25-mar25",
+    "from": "GREEN",
+    "to": "AMBER",
+    "themeId": 5
+  },
+  {
+    "id": "8792",
+    "org": "Look Ahead Care and Support",
+    "fromPeriod": "jan25-mar25",
+    "toPeriod": "apr25-jun25",
+    "from": "AMBER",
+    "to": "GREEN",
+    "themeId": 5
+  },
+  {
+    "id": "8821",
+    "org": "City Gateway Ltd",
+    "fromPeriod": "oct24-dec24",
+    "toPeriod": "jan25-mar25",
+    "from": "GREEN",
+    "to": "RED",
+    "themeId": 5
+  },
+  {
+    "id": "8857",
+    "org": "Body & Soul",
+    "fromPeriod": "oct24-dec24",
+    "toPeriod": "jan25-mar25",
+    "from": "GREEN",
+    "to": "AMBER",
+    "themeId": 4
+  },
+  {
+    "id": "8857",
+    "org": "Body & Soul",
+    "fromPeriod": "jan25-mar25",
+    "toPeriod": "apr25-jun25",
+    "from": "AMBER",
+    "to": "GREEN",
+    "themeId": 4
+  },
+  {
+    "id": "8858",
+    "org": "Carers Centre Tower Hamlets",
+    "fromPeriod": "oct24-dec24",
+    "toPeriod": "jan25-mar25",
+    "from": "GREEN",
+    "to": "AMBER",
+    "themeId": 4
+  },
+  {
+    "id": "8858",
+    "org": "Carers Centre Tower Hamlets",
+    "fromPeriod": "jan25-mar25",
+    "toPeriod": "apr25-jun25",
+    "from": "AMBER",
+    "to": "GREEN",
+    "themeId": 4
+  },
+  {
+    "id": "8858",
+    "org": "Carers Centre Tower Hamlets",
+    "fromPeriod": "apr25-jun25",
+    "toPeriod": "jul25-sep25",
+    "from": "GREEN",
+    "to": "AMBER",
+    "themeId": 4
+  },
+  {
+    "id": "8860",
+    "org": "Kayd Somali Arts & Culture",
+    "fromPeriod": "jan25-mar25",
+    "toPeriod": "apr25-jun25",
+    "from": "GREEN",
+    "to": "AMBER",
+    "themeId": 3
+  },
+  {
+    "id": "8860",
+    "org": "Kayd Somali Arts & Culture",
+    "fromPeriod": "apr25-jun25",
+    "toPeriod": "jul25-sep25",
+    "from": "AMBER",
+    "to": "GREEN",
+    "themeId": 3
+  },
+  {
+    "id": "8866",
+    "org": "St Hilda's East Community Centre",
+    "fromPeriod": "oct24-dec24",
+    "toPeriod": "jan25-mar25",
+    "from": "GREEN",
+    "to": "AMBER",
+    "themeId": 2
+  },
+  {
+    "id": "8866",
+    "org": "St Hilda's East Community Centre",
+    "fromPeriod": "jan25-mar25",
+    "toPeriod": "apr25-jun25",
+    "from": "AMBER",
+    "to": "GREEN",
+    "themeId": 2
+  },
+  {
+    "id": "8900",
+    "org": "Beyond",
+    "fromPeriod": "jan25-mar25",
+    "toPeriod": "apr25-jun25",
+    "from": "GREEN",
+    "to": "AMBER",
+    "themeId": 5
+  },
+  {
+    "id": "8900",
+    "org": "Beyond",
+    "fromPeriod": "apr25-jun25",
+    "toPeriod": "jul25-sep25",
+    "from": "AMBER",
+    "to": "GREEN",
+    "themeId": 5
+  },
+  {
+    "id": "8908",
+    "org": "Real DPO Ltd",
+    "fromPeriod": "oct24-dec24",
+    "toPeriod": "jan25-mar25",
+    "from": "GREEN",
+    "to": "AMBER",
+    "themeId": 5
+  },
+  {
+    "id": "8908",
+    "org": "Real DPO Ltd",
+    "fromPeriod": "jan25-mar25",
+    "toPeriod": "apr25-jun25",
+    "from": "AMBER",
+    "to": "GREEN",
+    "themeId": 5
+  },
+  {
+    "id": "8939",
+    "org": "Tower Hamlets Parents Centre",
+    "fromPeriod": "jul24-sep24",
+    "toPeriod": "oct24-dec24",
+    "from": "GREEN",
+    "to": "AMBER",
+    "themeId": 4
+  },
+  {
+    "id": "8939",
+    "org": "Tower Hamlets Parents Centre",
+    "fromPeriod": "oct24-dec24",
+    "toPeriod": "jan25-mar25",
+    "from": "AMBER",
+    "to": "GREEN",
+    "themeId": 4
+  },
+  {
+    "id": "8939",
+    "org": "Tower Hamlets Parents Centre",
+    "fromPeriod": "jan25-mar25",
+    "toPeriod": "apr25-jun25",
+    "from": "GREEN",
+    "to": "AMBER",
+    "themeId": 4
+  },
+  {
+    "id": "8939",
+    "org": "Tower Hamlets Parents Centre",
+    "fromPeriod": "apr25-jun25",
+    "toPeriod": "jul25-sep25",
+    "from": "AMBER",
+    "to": "GREEN",
+    "themeId": 4
+  },
+  {
+    "id": "8939",
+    "org": "Tower Hamlets Parents Centre",
+    "fromPeriod": "jul25-sep25",
+    "toPeriod": "oct25-dec25",
+    "from": "GREEN",
+    "to": "AMBER",
+    "themeId": 4
+  },
+  {
+    "id": "9002",
+    "org": "Tower Hamlets Friends and Neighbours",
+    "fromPeriod": "apr25-jun25",
+    "toPeriod": "jul25-sep25",
+    "from": "GREEN",
+    "to": "AMBER",
+    "themeId": 4
+  },
+  {
+    "id": "9002",
+    "org": "Tower Hamlets Friends and Neighbours",
+    "fromPeriod": "jul25-sep25",
+    "toPeriod": "oct25-dec25",
+    "from": "AMBER",
+    "to": "GREEN",
+    "themeId": 4
+  },
+  {
+    "id": "9013",
+    "org": "Young and Talented Ltd",
+    "fromPeriod": "apr24-jun24",
+    "toPeriod": "jul24-sep24",
+    "from": "AMBER",
+    "to": "GREEN",
+    "themeId": 2
+  },
+  {
+    "id": "9048",
+    "org": "Volunteer Centre Tower Hamlets BAME Trustee Training and Matching (known as",
+    "fromPeriod": "jan25-mar25",
+    "toPeriod": "apr25-jun25",
+    "from": "GREEN",
+    "to": "AMBER",
+    "themeId": 5
+  },
+  {
+    "id": "9048",
+    "org": "Volunteer Centre Tower Hamlets BAME Trustee Training and Matching (known as",
+    "fromPeriod": "apr25-jun25",
+    "toPeriod": "jul25-sep25",
+    "from": "AMBER",
+    "to": "GREEN",
+    "themeId": 5
+  },
+  {
+    "id": "9054",
+    "org": "Wapping Bangladesh Association",
+    "fromPeriod": "apr24-jun24",
+    "toPeriod": "jul24-sep24",
+    "from": "GREEN",
+    "to": "AMBER",
+    "themeId": 1
+  },
+  {
+    "id": "9054",
+    "org": "Wapping Bangladesh Association",
+    "fromPeriod": "jul24-sep24",
+    "toPeriod": "oct24-dec24",
+    "from": "AMBER",
+    "to": "GREEN",
+    "themeId": 1
+  },
+  {
+    "id": "9072",
+    "org": "Community of Refugees from Vietnam - East London",
+    "fromPeriod": "apr24-jun24",
+    "toPeriod": "jul24-sep24",
+    "from": "GREEN",
+    "to": "AMBER",
+    "themeId": 1
+  },
+  {
+    "id": "9072",
+    "org": "Community of Refugees from Vietnam - East London",
+    "fromPeriod": "jul24-sep24",
+    "toPeriod": "oct24-dec24",
+    "from": "AMBER",
+    "to": "GREEN",
+    "themeId": 1
+  },
+  {
+    "id": "9080",
+    "org": "Account3 Ltd",
+    "fromPeriod": "jul25-sep25",
+    "toPeriod": "oct25-dec25",
+    "from": "GREEN",
+    "to": "RED",
+    "themeId": 3
+  }
+]

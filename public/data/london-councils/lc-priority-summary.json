@@ -1,0 +1,110 @@
+{
+  "2024-03": [
+    {
+      "priorityId": 1,
+      "label": "Homelessness",
+      "green": 4,
+      "amber": 1,
+      "red": 0,
+      "total": 5
+    },
+    {
+      "priorityId": 2,
+      "label": "DSV",
+      "green": 7,
+      "amber": 1,
+      "red": 1,
+      "total": 9
+    }
+  ],
+  "2024-07": [
+    {
+      "priorityId": 1,
+      "label": "Homelessness",
+      "green": 3,
+      "amber": 2,
+      "red": 0,
+      "total": 5
+    },
+    {
+      "priorityId": 2,
+      "label": "DSV",
+      "green": 8,
+      "amber": 1,
+      "red": 0,
+      "total": 9
+    }
+  ],
+  "2024-11": [
+    {
+      "priorityId": 1,
+      "label": "Homelessness",
+      "green": 4,
+      "amber": 1,
+      "red": 0,
+      "total": 5
+    },
+    {
+      "priorityId": 2,
+      "label": "DSV",
+      "green": 8,
+      "amber": 1,
+      "red": 0,
+      "total": 9
+    }
+  ],
+  "2025-03": [
+    {
+      "priorityId": 1,
+      "label": "Homelessness",
+      "green": 4,
+      "amber": 1,
+      "red": 0,
+      "total": 5
+    },
+    {
+      "priorityId": 2,
+      "label": "DSV",
+      "green": 8,
+      "amber": 1,
+      "red": 0,
+      "total": 9
+    }
+  ],
+  "2025-07": [
+    {
+      "priorityId": 1,
+      "label": "Homelessness",
+      "green": 5,
+      "amber": 0,
+      "red": 0,
+      "total": 5
+    },
+    {
+      "priorityId": 2,
+      "label": "DSV",
+      "green": 8,
+      "amber": 0,
+      "red": 1,
+      "total": 9
+    }
+  ],
+  "2025-11": [
+    {
+      "priorityId": 1,
+      "label": "Homelessness",
+      "green": 5,
+      "amber": 0,
+      "red": 0,
+      "total": 5
+    },
+    {
+      "priorityId": 2,
+      "label": "DSV",
+      "green": 8,
+      "amber": 0,
+      "red": 0,
+      "total": 8
+    }
+  ]
+}

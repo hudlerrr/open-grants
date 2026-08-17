@@ -1,0 +1,123 @@
+{
+  "generatedAt": "2026-08-09T11:57:34.427760Z",
+  "programme": "London Councils Pan-London Grants Programme 2022\u201326",
+  "body": "London Councils",
+  "totalProjects": 15,
+  "totalAmountGbp": 24040222,
+  "periods": [
+    {
+      "id": "2024-03",
+      "label": "Mar 2024",
+      "shortLabel": "Mar 24",
+      "quarterEnd": "2023-12",
+      "type": "committee"
+    },
+    {
+      "id": "2024-07",
+      "label": "Jul 2024",
+      "shortLabel": "Jul 24",
+      "quarterEnd": "2024-06",
+      "type": "committee"
+    },
+    {
+      "id": "2024-11",
+      "label": "Nov 2024",
+      "shortLabel": "Nov 24",
+      "quarterEnd": "2024-09",
+      "type": "committee"
+    },
+    {
+      "id": "2025-03",
+      "label": "Mar 2025",
+      "shortLabel": "Mar 25",
+      "quarterEnd": "2024-12",
+      "type": "committee"
+    },
+    {
+      "id": "2025-07",
+      "label": "Jul 2025",
+      "shortLabel": "Jul 25",
+      "quarterEnd": "2025-03",
+      "type": "committee"
+    },
+    {
+      "id": "2025-11",
+      "label": "Nov 2025",
+      "shortLabel": "Nov 25",
+      "quarterEnd": "2025-09",
+      "type": "committee"
+    }
+  ],
+  "priorities": [
+    {
+      "priorityId": 1,
+      "label": "Combatting Homelessness",
+      "shortLabel": "Homelessness"
+    },
+    {
+      "priorityId": 2,
+      "label": "Tackling Sexual and Domestic Abuse",
+      "shortLabel": "DSV"
+    }
+  ],
+  "parseStats": {
+    "2024_03": {
+      "parsed": 14,
+      "rags": {
+        "green": 11,
+        "amber": 2,
+        "red": 1
+      }
+    },
+    "2024_07": {
+      "parsed": 14,
+      "rags": {
+        "green": 11,
+        "amber": 3,
+        "red": 0
+      }
+    },
+    "2024_11": {
+      "parsed": 14,
+      "rags": {
+        "green": 12,
+        "amber": 2,
+        "red": 0
+      }
+    },
+    "2025_03": {
+      "parsed": 14,
+      "rags": {
+        "green": 12,
+        "amber": 2,
+        "red": 0
+      }
+    },
+    "2025_07": {
+      "parsed": 14,
+      "rags": {
+        "green": 13,
+        "amber": 0,
+        "red": 1
+      }
+    },
+    "2025_11": {
+      "parsed": 13,
+      "rags": {
+        "green": 13,
+        "amber": 0,
+        "red": 0
+      }
+    }
+  },
+  "sources": [
+    "notes/london-councils/gc-2024-03.txt",
+    "notes/london-councils/gc-2024-07.txt",
+    "notes/london-councils/gc-2024-11.txt",
+    "notes/london-councils/gc-2025-03.txt",
+    "notes/london-councils/gc-2025-07.txt",
+    "notes/london-councils/gc-2025-11.txt",
+    "notes/london-councils/awards.json"
+  ],
+  "ragMethod": "80\u2013100 Green \u00b7 55\u201379 Amber \u00b7 0\u201354 Red (performance 70% / quality 10% / compliance 20%)"
+}

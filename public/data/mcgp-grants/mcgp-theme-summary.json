@@ -1,0 +1,338 @@
+{
+  "nov23-mar24": [
+    {
+      "themeId": 1,
+      "label": "Cost of living",
+      "green": 6,
+      "amber": 0,
+      "red": 0,
+      "total": 6
+    },
+    {
+      "themeId": 2,
+      "label": "Education",
+      "green": 27,
+      "amber": 2,
+      "red": 1,
+      "total": 30
+    },
+    {
+      "themeId": 3,
+      "label": "Culture & jobs",
+      "green": 27,
+      "amber": 1,
+      "red": 0,
+      "total": 28
+    },
+    {
+      "themeId": 4,
+      "label": "Public services",
+      "green": 28,
+      "amber": 2,
+      "red": 0,
+      "total": 30
+    },
+    {
+      "themeId": 5,
+      "label": "Communities & safety",
+      "green": 15,
+      "amber": 1,
+      "red": 0,
+      "total": 16
+    }
+  ],
+  "apr24-jun24": [
+    {
+      "themeId": 1,
+      "label": "Cost of living",
+      "green": 6,
+      "amber": 0,
+      "red": 0,
+      "total": 6
+    },
+    {
+      "themeId": 2,
+      "label": "Education",
+      "green": 27,
+      "amber": 2,
+      "red": 1,
+      "total": 30
+    },
+    {
+      "themeId": 3,
+      "label": "Culture & jobs",
+      "green": 27,
+      "amber": 1,
+      "red": 0,
+      "total": 28
+    },
+    {
+      "themeId": 4,
+      "label": "Public services",
+      "green": 30,
+      "amber": 0,
+      "red": 0,
+      "total": 30
+    },
+    {
+      "themeId": 5,
+      "label": "Communities & safety",
+      "green": 16,
+      "amber": 0,
+      "red": 0,
+      "total": 16
+    }
+  ],
+  "jul24-sep24": [
+    {
+      "themeId": 1,
+      "label": "Cost of living",
+      "green": 4,
+      "amber": 2,
+      "red": 0,
+      "total": 6
+    },
+    {
+      "themeId": 2,
+      "label": "Education",
+      "green": 29,
+      "amber": 0,
+      "red": 0,
+      "total": 29
+    },
+    {
+      "themeId": 3,
+      "label": "Culture & jobs",
+      "green": 27,
+      "amber": 1,
+      "red": 0,
+      "total": 28
+    },
+    {
+      "themeId": 4,
+      "label": "Public services",
+      "green": 30,
+      "amber": 0,
+      "red": 0,
+      "total": 30
+    },
+    {
+      "themeId": 5,
+      "label": "Communities & safety",
+      "green": 16,
+      "amber": 0,
+      "red": 0,
+      "total": 16
+    }
+  ],
+  "oct24-dec24": [
+    {
+      "themeId": 1,
+      "label": "Cost of living",
+      "green": 6,
+      "amber": 0,
+      "red": 0,
+      "total": 6
+    },
+    {
+      "themeId": 2,
+      "label": "Education",
+      "green": 29,
+      "amber": 0,
+      "red": 0,
+      "total": 29
+    },
+    {
+      "themeId": 3,
+      "label": "Culture & jobs",
+      "green": 28,
+      "amber": 0,
+      "red": 0,
+      "total": 28
+    },
+    {
+      "themeId": 4,
+      "label": "Public services",
+      "green": 29,
+      "amber": 1,
+      "red": 0,
+      "total": 30
+    },
+    {
+      "themeId": 5,
+      "label": "Communities & safety",
+      "green": 16,
+      "amber": 0,
+      "red": 0,
+      "total": 16
+    }
+  ],
+  "jan25-mar25": [
+    {
+      "themeId": 1,
+      "label": "Cost of living",
+      "green": 6,
+      "amber": 0,
+      "red": 0,
+      "total": 6
+    },
+    {
+      "themeId": 2,
+      "label": "Education",
+      "green": 28,
+      "amber": 1,
+      "red": 0,
+      "total": 29
+    },
+    {
+      "themeId": 3,
+      "label": "Culture & jobs",
+      "green": 28,
+      "amber": 0,
+      "red": 0,
+      "total": 28
+    },
+    {
+      "themeId": 4,
+      "label": "Public services",
+      "green": 28,
+      "amber": 2,
+      "red": 0,
+      "total": 30
+    },
+    {
+      "themeId": 5,
+      "label": "Communities & safety",
+      "green": 11,
+      "amber": 4,
+      "red": 1,
+      "total": 16
+    }
+  ],
+  "apr25-jun25": [
+    {
+      "themeId": 1,
+      "label": "Cost of living",
+      "green": 7,
+      "amber": 0,
+      "red": 0,
+      "total": 7
+    },
+    {
+      "themeId": 2,
+      "label": "Education",
+      "green": 27,
+      "amber": 0,
+      "red": 0,
+      "total": 27
+    },
+    {
+      "themeId": 3,
+      "label": "Culture & jobs",
+      "green": 26,
+      "amber": 2,
+      "red": 0,
+      "total": 28
+    },
+    {
+      "themeId": 4,
+      "label": "Public services",
+      "green": 27,
+      "amber": 3,
+      "red": 0,
+      "total": 30
+    },
+    {
+      "themeId": 5,
+      "label": "Communities & safety",
+      "green": 12,
+      "amber": 3,
+      "red": 0,
+      "total": 15
+    }
+  ],
+  "jul25-sep25": [
+    {
+      "themeId": 1,
+      "label": "Cost of living",
+      "green": 6,
+      "amber": 0,
+      "red": 0,
+      "total": 6
+    },
+    {
+      "themeId": 2,
+      "label": "Education",
+      "green": 28,
+      "amber": 0,
+      "red": 0,
+      "total": 28
+    },
+    {
+      "themeId": 3,
+      "label": "Culture & jobs",
+      "green": 28,
+      "amber": 0,
+      "red": 0,
+      "total": 28
+    },
+    {
+      "themeId": 4,
+      "label": "Public services",
+      "green": 27,
+      "amber": 2,
+      "red": 1,
+      "total": 30
+    },
+    {
+      "themeId": 5,
+      "label": "Communities & safety",
+      "green": 14,
+      "amber": 0,
+      "red": 1,
+      "total": 15
+    }
+  ],
+  "oct25-dec25": [
+    {
+      "themeId": 1,
+      "label": "Cost of living",
+      "green": 7,
+      "amber": 0,
+      "red": 0,
+      "total": 7
+    },
+    {
+      "themeId": 2,
+      "label": "Education",
+      "green": 28,
+      "amber": 0,
+      "red": 0,
+      "total": 28
+    },
+    {
+      "themeId": 3,
+      "label": "Culture & jobs",
+      "green": 26,
+      "amber": 1,
+      "red": 1,
+      "total": 28
+    },
+    {
+      "themeId": 4,
+      "label": "Public services",
+      "green": 27,
+      "amber": 3,
+      "red": 0,
+      "total": 30
+    },
+    {
+      "themeId": 5,
+      "label": "Communities & safety",
+      "green": 13,
+      "amber": 1,
+      "red": 1,
+      "total": 15
+    }
+  ]
+}
