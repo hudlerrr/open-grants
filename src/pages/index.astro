@@ -1,178 +1,503 @@
 ---
 import Layout from '../layouts/Layout.astro';
 import coverageRaw from '../../public/data/borough-coverage.json';
+import thMeta from '../../public/data/mcgp-grants/meta.json';
+import lcMeta from '../../public/data/london-councils/meta.json';
 
-const boroughs = coverageRaw.rows.filter(r => r.entity_type === 'BOROUGH');
-const activeCount     = boroughs.filter(b => b.threesix_status === 'ACTIVE').length;
-const structuredCount = boroughs.filter(b => b.eval_accessibility === 'STRUCTURED_TABLES').length;
-const total           = boroughs.length;
+const boroughs = coverageRaw.rows.filter((r) => r.entity_type === 'BOROUGH');
+const activeCount = boroughs.filter((b) => b.threesix_status === 'ACTIVE').length;
+const outdatedCount = boroughs.filter((b) => b.threesix_status === 'OUTDATED').length;
+const missingCount = boroughs.filter((b) => b.threesix_status === 'MISSING').length;
+const structuredCount = boroughs.filter((b) => b.eval_accessibility === 'STRUCTURED_TABLES').length;
+const narrativeCount = boroughs.filter((b) => b.eval_accessibility === 'NARRATIVE_BLOCKS').length;
+const closedCount = boroughs.filter((b) => b.eval_accessibility === 'CLOSED').length;
+const lastTh = thMeta.periods[thMeta.periods.length - 1];
+const lastLc = lcMeta.periods[lcMeta.periods.length - 1];
+const lastThRag = thMeta.parseStats.oct25_dec25?.rags;
+const lastLcRag = lcMeta.parseStats['2025_11']?.rags;
 ---
 
-<Layout title="Open Grants" activePage="home">
+<Layout
+  title="Open Grants"
+  activePage="home"
+  description="Public committee RAG reports, turned into grant explorers. Tower Hamlets and London Councils are live; the rest of London is a coverage map."
+>
+  <section class="home-hero">
+    <div class="container home-hero-grid">
+      <div class="home-copy">
+        <p class="home-kicker">
+          <span>London</span>
+          <span class="home-kicker-dot"></span>
+          <span>Public papers</span>
+          <span class="home-kicker-dot"></span>
+          <span>Two programmes</span>
+        </p>
+        <h1>Grant performance,<br />out of the <em>PDF</em>.</h1>
+        <p class="home-lede">
+          Councils already rate funded projects for committee. Those RAG ratings sit in PDF appendices.
+          In a table, you can see who is stuck, who recovered, and where risk sits by theme — across quarters, not only the latest pack.
+        </p>
+      </div>
 
-  <!-- ── Hero — full viewport, centered ──────────────── -->
-  <section class="hero">
-    <div class="hero-inner">
-      <h1>Tracking the state of<br/>open grant evaluation</h1>
-      <p class="hero-sub">
-        Public grant spend should meet public performance.<br/>
-        This index maps where London boroughs publish awards, where they publish evaluation,<br/>
-        and where the two layers could join — but never do.
+      <div class="home-product-stack">
+        <a href="/tower-hamlets" class="home-product">
+          <div class="home-product-body">
+            <div class="home-product-top">
+              <span class="home-product-layer">Tower Hamlets</span>
+              <span class="home-product-go">Open explorer →</span>
+            </div>
+            <h2>Mayor’s Community Grants</h2>
+            <p>{thMeta.totalProjects} projects, eight quarterly packs, ward view and theme filters.</p>
+            <div class="home-product-stats">
+              <span class="home-stat">{thMeta.periods.length} packs</span>
+              <span class="home-stat">Latest {lastTh.shortLabel}</span>
+              {lastThRag && (
+                <span class="home-stat">
+                  {lastThRag.green}G · {lastThRag.amber}A · {lastThRag.red}R
+                </span>
+              )}
+            </div>
+          </div>
+        </a>
+
+        <a href="/london-councils" class="home-product">
+          <div class="home-product-body">
+            <div class="home-product-top">
+              <span class="home-product-layer">Pan-London</span>
+              <span class="home-product-go">Open explorer →</span>
+            </div>
+            <h2>London Councils grants</h2>
+            <p>Homelessness and domestic and sexual abuse partnerships — six Grants Committee packs.</p>
+            <div class="home-product-stats">
+              <span class="home-stat">{lcMeta.periods.length} packs</span>
+              <span class="home-stat">Latest {lastLc.shortLabel}</span>
+              {lastLcRag && (
+                <span class="home-stat">
+                  {lastLcRag.green}G · {lastLcRag.amber}A · {lastLcRag.red}R
+                </span>
+              )}
+            </div>
+          </div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section class="home-steps">
+    <div class="container">
+      <p class="home-kicker">How it works</p>
+      <h2>From committee paper to portfolio view</h2>
+      <div class="home-step-grid">
+        <div class="home-step">
+          <span class="home-step-n" aria-hidden="true">01</span>
+          <h3>Public packs</h3>
+          <p>RAG ratings and officer notes already go to committee. We keep the extract next to the official meeting link.</p>
+        </div>
+        <div class="home-step">
+          <span class="home-step-n" aria-hidden="true">02</span>
+          <h3>One row per quarter</h3>
+          <p>Each project, each reporting period, with the IDs already in the papers — committee refs, and 360Giving grant IDs where they exist.</p>
+        </div>
+        <div class="home-step">
+          <span class="home-step-n" aria-hidden="true">03</span>
+          <h3>Explorer + insights</h3>
+          <p>Filter, follow a project over time, and see who stays amber or red.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="why-index">
+    <div class="container">
+      <span class="section-label">Why the borough index exists</span>
+      <h2>Awards are open. Evaluation usually isn’t.</h2>
+      <p style="max-width:640px;margin:0.5rem 0 1.25rem;font-size:0.9rem">
+        360Giving opened award data. Evaluation still lives in PDFs. This index shows that split for London.
+        Full table on the <a href="/coverage">borough index</a>.
+      </p>
+      <div class="gap-diagram" style="margin-top:1.5rem">
+        <div class="gap-col gap-open">
+          <h3>Award data (360Giving)</h3>
+          <ul>
+            <li>{activeCount} boroughs active publishers</li>
+            <li>{outdatedCount} boroughs outdated (&gt;12 months)</li>
+            <li>{missingCount} boroughs with no award file</li>
+            <li>Who funded whom, how much, and when</li>
+            <li>Structured files you can download and query</li>
+          </ul>
+          <div class="gap-col-status open">Open — sometimes</div>
+        </div>
+
+        <div class="gap-divider">
+          <div class="gap-divider-line"></div>
+          <span>GAP</span>
+          <div class="gap-divider-line"></div>
+        </div>
+
+        <div class="gap-col gap-closed">
+          <h3>Evaluation data (per-project outcomes)</h3>
+          <ul>
+            <li>{structuredCount} boroughs with structured eval</li>
+            <li>{narrativeCount} boroughs with narrative eval</li>
+            <li>{closedCount} boroughs with no public eval</li>
+            <li>RAG, spend-by-theme, geography</li>
+            <li>Locked in PDFs, Excel, monitoring returns</li>
+          </ul>
+          <div class="gap-col-status closed">Closed — almost always</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="what-data-can-do" style="padding-top:0">
+    <div class="container">
+      <span class="section-label">What the data can do</span>
+      <h2>Inside a borough, and across them</h2>
+      <p style="max-width:640px;margin:0.5rem 0 1.5rem;font-size:0.9rem">
+        Once those ratings are in a table, you can ask better questions.
       </p>
 
-      <!-- Three compact action boxes (OKFN style) -->
-      <div class="hero-boxes">
-        <a href="/coverage" class="hero-box">
-          <strong>Compare boroughs</strong>
-          <span>Map and table of all 33 London boroughs — award data, eval access, and the join gap.</span>
-        </a>
-        <a href="/about" class="hero-box">
-          <strong>Understand the gap</strong>
-          <span>Why award and evaluation data almost never co-exist — and what it would mean to change that.</span>
-        </a>
-        <a href="/method" class="hero-box">
-          <strong>Read the method</strong>
-          <span>How each borough was scored — field definitions, confidence tiers, and known gaps.</span>
-        </a>
+      <div class="insight-split">
+        <article class="insight-col">
+          <header>
+            <span class="insight-tag">One borough</span>
+            <h3>Inside one programme</h3>
+          </header>
+          <ul>
+            <li>
+              <strong>Trajectory</strong>
+              <span>Did a support plan flip Amber back to Green, or is the same project stuck?</span>
+            </li>
+            <li>
+              <strong>Theme risk</strong>
+              <span>Is cost-of-living carrying more Amber this year than education?</span>
+            </li>
+            <li>
+              <strong>Geography</strong>
+              <span>Where projects name a ward: is spend clustering, or are some wards quiet?</span>
+            </li>
+            <li>
+              <strong>Handover</strong>
+              <span>A new officer can see the last eight quarters without digging through old packs.</span>
+            </li>
+          </ul>
+        </article>
+
+        <div class="insight-bridge" aria-hidden="true">
+          <span>same questions</span>
+        </div>
+
+        <article class="insight-col insight-col-cross">
+          <header>
+            <span class="insight-tag">Cross-borough</span>
+            <h3>Pattern, not a league table</h3>
+          </header>
+          <ul>
+            <li>
+              <strong>Coverage</strong>
+              <span>Who publishes structured evaluation, and who only publishes awards.</span>
+            </li>
+            <li>
+              <strong>Same questions</strong>
+              <span>They work on Tower Hamlets and London Councils, even though the programmes differ.</span>
+            </li>
+            <li>
+              <strong>How often they report</strong>
+              <span>Some report every quarter, some rarely, some not in public. That argues for a shared export, not 33 separate processes.</span>
+            </li>
+            <li>
+              <strong>Pan-London view</strong>
+              <span>Pan-London homelessness and domestic abuse ratings, without waiting for every borough to match.</span>
+            </li>
+          </ul>
+        </article>
       </div>
+      <p class="insight-foot">
+        Officer RAG is a delivery rating in the papers, not an impact score.
+        We only show it where it already appears. Tower Hamlets committee IDs are not 360Giving grant IDs.
+      </p>
     </div>
   </section>
 
-  <!-- ── Stats strip ─────────────────────────────────── -->
-  <section class="stats-bar">
+  <section class="section" id="who-its-for" style="background:var(--bg-subtle);border-top:1px solid var(--border);padding-top:3rem">
     <div class="container">
-      <div class="stats-items">
-        <div class="stats-item">
-          <span class="stats-num">{total}</span>
-          <span class="stats-label">London boroughs.</span>
+      <span class="section-label">Who it’s for</span>
+      <h2>Who this is for</h2>
+      <div class="unlock-grid">
+        <div class="unlock-card">
+          <h3>Officers</h3>
+          <p>The last eight quarters in one place. Repeat amber versus a one-off. Whether a support plan actually changed the rating.</p>
         </div>
-        <div class="stats-item">
-          <span class="stats-num">{activeCount}</span>
-          <span class="stats-label">active 360Giving publishers.</span>
+        <div class="unlock-card">
+          <h3>Members / committees</h3>
+          <p>A portfolio view between meetings — not only on the night the PDF lands.</p>
         </div>
-        <div class="stats-item">
-          <span class="stats-num">{structuredCount}</span>
-          <span class="stats-label">structured evaluation layers.</span>
+        <div class="unlock-card">
+          <h3>Funded organisations</h3>
+          <p>Where it is already public: their own RAG trail, and a check against peers in the same theme.</p>
         </div>
-        <div class="stats-item">
-          <span class="stats-num">0</span>
-          <span class="stats-label">boroughs with both.</span>
+        <div class="unlock-card">
+          <h3>Not this</h3>
+          <p>Not impact evaluation. Not a league table of boroughs. Not affiliated with 360Giving, London Councils, or any council.</p>
         </div>
       </div>
     </div>
   </section>
-
 </Layout>
 
 <style>
-/* ── Hero ─────────────────────────────────────────────────── */
-.hero {
-  min-height: calc(100vh - 56px);
+.home-hero {
+  padding: 3.5rem 0 3.25rem;
+  background: var(--bg-subtle);
+  border-bottom: 1px solid var(--border);
+}
+.home-hero-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(280px, 0.95fr);
+  gap: 2.5rem 3rem;
+  align-items: center;
+}
+.home-copy { max-width: 34rem; }
+.home-kicker {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.45rem 0.55rem;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  margin-bottom: 0.85rem;
+  padding-left: 0.7rem;
+  border-left: 2px solid var(--accent);
+}
+.home-kicker-dot {
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: var(--accent);
+  opacity: 0.55;
+}
+.home-hero h1 {
+  font-size: clamp(2.2rem, 4.6vw, 3.25rem);
+  font-weight: 600;
+  letter-spacing: -0.04em;
+  line-height: 1.08;
+  color: var(--text-primary);
+}
+.home-hero h1 em {
+  font-style: italic;
+  color: var(--accent);
+  font-weight: 600;
+}
+.home-lede {
+  margin-top: 1.15rem;
+  font-size: 1.02rem;
+  line-height: 1.7;
+  color: var(--text-secondary);
+}
+
+.home-product-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+}
+.home-product {
+  display: block;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  background: #fffef6;
+  overflow: hidden;
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+.home-product:hover {
+  text-decoration: none;
+  border-color: var(--border-md);
+  box-shadow: var(--shadow-sm);
+}
+.home-product-body { padding: 1.15rem 1.25rem 1.1rem; }
+.home-product-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 0.55rem;
+}
+.home-product-layer {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  color: var(--accent);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+.home-product-go {
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--accent);
+}
+.home-product h2 {
+  font-size: 1.2rem;
+  letter-spacing: -0.02em;
+  margin-bottom: 0.35rem;
+}
+.home-product p {
+  font-size: 0.86rem;
+  line-height: 1.5;
+  margin: 0;
+}
+.home-product-stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin-top: 0.9rem;
+}
+.home-stat {
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  color: var(--text-muted);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  padding: 0.18rem 0.45rem;
+}
+
+.home-steps { padding: 3.5rem 0; }
+#why-index,
+#what-data-can-do,
+#who-its-for { scroll-margin-top: 96px; }
+.home-steps h2 {
+  font-size: 1.45rem;
+  letter-spacing: -0.02em;
+  margin-bottom: 1.75rem;
+}
+.home-step-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.75rem;
+}
+.home-step { position: relative; padding-top: 0.4rem; }
+.home-step-n {
+  position: absolute;
+  top: -0.35rem;
+  left: -0.1rem;
+  font-family: var(--font-mono);
+  font-size: 3.4rem;
+  font-weight: 600;
+  line-height: 1;
+  color: var(--slate-200);
+  pointer-events: none;
+  z-index: 0;
+}
+.home-steps h3 {
+  position: relative;
+  z-index: 1;
+  font-size: 1rem;
+  margin-bottom: 0.4rem;
+}
+.home-steps p {
+  position: relative;
+  z-index: 1;
+  font-size: 0.88rem;
+  line-height: 1.6;
+  margin: 0;
+}
+
+.gap-col-status {
+  display: inline-block;
+  margin-top: 1rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+  padding: 0.25rem 0.6rem;
+  border-radius: 4px;
+  font-family: var(--font-mono);
+}
+.gap-col-status.open { background: var(--green-100); color: var(--green-700); }
+.gap-col-status.closed { background: var(--slate-100); color: var(--slate-500); }
+
+.insight-split {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  gap: 1.25rem;
+  align-items: stretch;
+}
+.insight-col {
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 1.35rem 1.4rem;
+}
+.insight-col-cross {
+  border-top: 1px solid var(--border);
+}
+.insight-tag {
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--text-secondary);
+}
+.insight-col-cross .insight-tag { color: var(--text-secondary); }
+.insight-col h3 {
+  font-size: 1.05rem;
+  margin: 0.35rem 0 1rem;
+}
+.insight-col ul { list-style: none; padding: 0; margin: 0; }
+.insight-col li {
+  display: grid;
+  gap: 0.15rem;
+  padding: 0.7rem 0;
+  border-top: 1px solid var(--border);
+  font-size: 0.84rem;
+  line-height: 1.5;
+}
+.insight-col li:first-of-type { border-top: none; padding-top: 0; }
+.insight-col strong { color: var(--text-primary); font-size: 0.86rem; }
+.insight-col span { color: var(--text-secondary); }
+.insight-bridge {
   display: flex;
   align-items: center;
   justify-content: center;
-  background: linear-gradient(160deg, #f0fdfa 0%, #f8fafc 50%, #ede9fe 100%);
-  border-bottom: 1px solid var(--border);
-  padding: 4rem 1.5rem;
-}
-
-.hero-inner {
-  max-width: 780px;
-  width: 100%;
-  text-align: center;
-}
-
-.hero-inner h1 {
-  font-size: clamp(2.2rem, 5vw, 3.5rem);
-  font-weight: 700;
-  letter-spacing: -0.03em;
-  line-height: 1.15;
-  color: var(--text-primary);
-}
-
-.hero-sub {
-  margin-top: 1.5rem;
-  font-size: clamp(0.95rem, 2vw, 1.05rem);
-  color: var(--text-secondary);
-  line-height: 1.75;
-}
-
-/* ── Hero boxes ─────────────────────────────────────────── */
-.hero-boxes {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 1rem;
-  margin-top: 3rem;
-  text-align: left;
-}
-
-@media (max-width: 640px) {
-  .hero-boxes { grid-template-columns: 1fr; }
-  .hero-sub br { display: none; }
-}
-
-.hero-box {
-  background: rgba(255, 255, 255, 0.75);
-  border: 1px solid var(--border-md);
-  border-radius: var(--radius-lg);
-  padding: 1.25rem;
-  text-decoration: none;
-  display: block;
-  transition: background 0.15s, box-shadow 0.15s, border-color 0.15s;
-}
-
-.hero-box:hover {
-  background: rgba(255, 255, 255, 0.95);
-  box-shadow: var(--shadow-md);
-  border-color: var(--accent-border);
-  text-decoration: none;
-}
-
-.hero-box strong {
-  display: block;
-  font-size: 0.88rem;
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+  font-size: 0.68rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-muted);
   font-weight: 600;
-  color: var(--text-primary);
-  margin-bottom: 0.4rem;
 }
-
-.hero-box span {
-  font-size: 0.79rem;
-  color: var(--text-secondary);
-  line-height: 1.55;
-}
-
-/* ── Stats bar ──────────────────────────────────────────── */
-.stats-bar {
-  background: #fff;
-  border-bottom: 1px solid var(--border);
-  padding: 1.25rem 0;
-}
-
-.stats-items {
-  display: flex;
-  gap: 2.5rem;
-  flex-wrap: wrap;
-  justify-content: center;
-  align-items: baseline;
-}
-
-.stats-item {
-  display: flex;
-  align-items: baseline;
-  gap: 0.4rem;
-}
-
-.stats-num {
-  font-size: 1.5rem;
-  font-weight: 700;
-  font-family: var(--font-mono);
-  color: var(--text-primary);
-  line-height: 1;
-}
-
-.stats-label {
+.insight-foot {
+  margin-top: 1.25rem;
   font-size: 0.82rem;
   color: var(--text-secondary);
+  padding: 0.75rem 1rem;
+  background: var(--bg-subtle);
+  border-left: 3px solid var(--border-md);
+  border-radius: 0 var(--radius) var(--radius) 0;
+}
+
+.unlock-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 1rem;
+  margin-top: 1.5rem;
+}
+.unlock-card {
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 1.25rem;
+}
+.unlock-card h3 { font-size: 0.88rem; margin-bottom: 0.4rem; }
+.unlock-card p { font-size: 0.81rem; line-height: 1.55; }
+
+@media (max-width: 860px) {
+  .home-hero-grid,
+  .home-step-grid { grid-template-columns: 1fr; }
+  .home-hero { padding-top: 2.5rem; }
+  .insight-split { grid-template-columns: 1fr; }
+  .insight-bridge {
+    writing-mode: horizontal-tb;
+    transform: none;
+    padding: 0.25rem 0;
+  }
 }
 </style>

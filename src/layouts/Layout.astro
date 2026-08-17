@@ -9,7 +9,7 @@ interface Props {
 
 const {
   title = 'Open Grants',
-  description = 'Tracking award and evaluation data across London boroughs — making public grant spend meet public performance.',
+  description="Tracking award and evaluation data across London boroughs — public grant spend next to public performance.",
   activePage = '',
 } = Astro.props;
 
@@ -22,17 +22,20 @@ const fullTitle = title === 'Open Grants' ? title : `${title} — Open Grants`;
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="description" content={description} />
   <title>{fullTitle}</title>
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%230d9488'/></svg>" />
+  <link rel="icon" type="image/png" href="/favicon.png" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
 </head>
 <body>
   <header class="site-nav">
     <div class="inner">
-      <a href="/" class="wordmark">Open Grants</a>
+      <a href="/" class="wordmark" aria-label="Open Grants">
+        <span>Open</span>
+        <span>Grants</span>
+      </a>
       <nav>
         <a href="/coverage" class={activePage === 'coverage' ? 'active' : ''}>Borough index</a>
         <a href="/london-councils" class={activePage === 'london-councils' ? 'active' : ''}>Pan-London</a>
         <a href="/tower-hamlets" class={activePage === 'tower-hamlets' ? 'active' : ''}>Tower Hamlets</a>
-        <a href="/about" class={activePage === 'about' ? 'active' : ''}>About</a>
         <a href="/method" class={activePage === 'method' ? 'active' : ''}>Method</a>
       </nav>
     </div>
@@ -45,7 +48,12 @@ const fullTitle = title === 'Open Grants' ? title : `${title} — Open Grants`;
   <footer class="site-footer">
     <div class="inner">
       <span>Open Grants</span>
-      <span>Data license: public domain. <a href="https://github.com/opengrants" target="_blank">Source</a></span>
+      <span>
+        Independent scan of public papers.
+        <a href="/sources">Source packs</a>
+        ·
+        <a href="/method">Method</a>
+      </span>
     </div>
   </footer>
 </body>

@@ -1,28 +1,32 @@
-# Open Grants (working title)
+# Open Grants
 
-Making public grant *spend* meet public *performance* across London authorities.
+Public committee RAG reports, turned into grant explorers.
 
-360Giving opens awards. Council evaluation stays on each borough's own cycles and methods — rarely tied back to what was funded. This site maps the gap.
+Two programmes live: Tower Hamlets MCGP and London Councils pan-London grants. The borough index maps where the rest of London publishes awards, evaluation, or neither.
 
 ## Layers
 
 | Route | Layer | Status |
 |-------|-------|--------|
-| `/` | L1 — London Borough Coverage Index | Live (W1 light scan, Jul 2026) |
-| `/london-councils` | L2 — Pan-London bodies | Stub |
-| `/tower-hamlets` | L3 — Tower Hamlets MCGP deep dive | Stub + link to prototype |
-| `/method` | Scoring methodology | Live |
+| `/` | Home | Product-first — explorers, then coverage |
+| `/tower-hamlets` | L3 — Tower Hamlets MCGP | Live — explorer + insights |
+| `/london-councils` | L2 — Pan-London Grants Committee | Live — explorer + insights |
+| `/coverage` | L1 — London Borough Coverage Index | Live (light scan, Jul 2026) |
+| `/method` | Method, identifiers, scope | Live |
+| `/sources` | Committee packs + text extracts | Live |
 
 ## Data
 
-- `public/data/borough-coverage.json` — 33 boroughs + 2 pan-London bodies
-- `public/data/london-boroughs.geojson` — ONS simplified boundaries (E09 codes)
+- `public/data/borough-coverage.json` — 33 boroughs + 2 pan-London bodies (`GB-LAE-*`, ONS `E09*`)
+- `public/data/mcgp-grants/` — TH MCGP project / theme / ward JSON
+- `public/data/london-councils/` — LC projects, RAG matrix, priority summary
+- `public/data/sources/` — text extracts the parsers ran on
 
 Research notes live in `docs/notes/prototype-open-grants/` (sibling repo), not here.
 
 ## Stack
 
-Astro 4 static site. No framework dependencies. Vanilla JS for map/table interactivity.
+Astro 4 static site. Vanilla JS for map/table interactivity.
 
 ## Dev
 

@@ -1,129 +1,376 @@
 ---
 import Layout from '../layouts/Layout.astro';
+import sources from '../../public/data/sources/index.json';
 ---
-<Layout title="Method" activePage="method">
 
+<Layout title="Method" activePage="method" description="How Open Grants is built — coverage scan, pan-London packs, Tower Hamlets Appendix 3, identifiers, and source extracts.">
   <section style="background:var(--bg-subtle);border-bottom:1px solid var(--border);padding:2rem 0">
     <div class="container">
-      <span class="section-label">Scoring definitions</span>
-      <h1 style="font-size:1.75rem">How we scored</h1>
+      <span class="section-label">How this is built</span>
+      <h1 style="font-size:1.75rem">Method</h1>
       <p style="max-width:560px;margin-top:0.5rem;font-size:0.9rem">
-        Layer 1 is a coverage scan, not a full audit. Each row carries a confidence score (0–1).
-        Rows at ≤ 0.30 are defaults — the borough was not scanned and should be treated as unmeasured.
-        Scan: 360Giving registry + council democracy portal + GrantNav + committee PDFs where accessible.
+        Coverage first, then two parsers on public committee papers.
+        RAG is a delivery rating, not an impact score. Flags mark extracted text and human-checked ratings.
       </p>
     </div>
   </section>
 
-  <section class="section">
-    <div class="container">
+  <section class="section" style="padding-top:2rem">
+    <div class="container method-layout">
+      <nav class="method-toc" aria-label="On this page">
+        <a href="#layer-1">Layer 1 · Coverage</a>
+        <a href="#layer-2">Layer 2 · London Councils</a>
+        <a href="#layer-3">Layer 3 · Tower Hamlets</a>
+        <a href="#ids">Identifiers</a>
+        <a href="#sources">Source packs</a>
+        <a href="#scope">Scope</a>
+        <a href="#caveats">Caveats</a>
+      </nav>
 
-      <div class="method-grid">
-
-        <div class="method-card">
-          <h3>threesix_status</h3>
-          <p style="font-size:0.81rem;color:var(--text-secondary);margin-bottom:0.75rem">
-            Whether the <em>council itself</em> publishes its award data to 360Giving. Appearing on GrantNav as a <em>recipient</em> does not count.
+      <div class="method-body">
+        <section id="layer-1" class="method-block">
+          <span class="section-label">Layer 1</span>
+          <h2>London coverage scan</h2>
+          <p>
+            Not a full audit. Each borough row has a confidence score. ≤ 0.30 means unscanned — treat as unmeasured,
+            not confirmed missing. Scan: 360Giving registry + democracy portal + GrantNav + committee PDFs where accessible.
           </p>
-          <div class="method-values">
-            <div class="method-value"><span class="pill pill-active">ACTIVE</span><p>Published within the last 12 months</p></div>
-            <div class="method-value"><span class="pill pill-outdated">OUTDATED</span><p>Has published before; most recent file &gt;12 months old</p></div>
-            <div class="method-value"><span class="pill pill-missing">MISSING</span><p>No publisher profile found</p></div>
+          <div class="method-grid">
+            <div class="method-card">
+              <h3>threesix_status</h3>
+              <p>Whether the <em>council itself</em> publishes award data to 360Giving. Appearing as a recipient does not count.</p>
+              <div class="method-values">
+                <div class="method-value"><span class="pill pill-active">ACTIVE</span><p>Published within the last 12 months</p></div>
+                <div class="method-value"><span class="pill pill-outdated">OUTDATED</span><p>Most recent file &gt;12 months old</p></div>
+                <div class="method-value"><span class="pill pill-missing">MISSING</span><p>No publisher profile found</p></div>
+              </div>
+            </div>
+            <div class="method-card">
+              <h3>eval_accessibility</h3>
+              <p>Format of publicly available grant performance — what happened after funding, not award decisions.</p>
+              <div class="method-values">
+                <div class="method-value"><span class="pill pill-structured">STRUCTURED</span><p>Per-project rows with extractable fields</p></div>
+                <div class="method-value"><span class="pill pill-narrative">NARRATIVE</span><p>Prose or aggregate, not per-project</p></div>
+                <div class="method-value"><span class="pill pill-closed">CLOSED</span><p>No public performance trail found</p></div>
+              </div>
+            </div>
+            <div class="method-card">
+              <h3>award_eval_join</h3>
+              <p>Whether the award layer and the eval layer could be linked. The core gap indicator.</p>
+              <div class="method-values">
+                <div class="method-value"><span class="pill pill-possible">POSSIBLE</span><p>Both layers exist and identifiers could link</p></div>
+                <div class="method-value"><span class="pill pill-awards-only">AWARDS ONLY</span><p>Awards published; no public eval</p></div>
+                <div class="method-value"><span class="pill pill-eval-only">EVAL ONLY</span><p>Eval published; no 360Giving award file</p></div>
+                <div class="method-value"><span class="pill pill-neither">NEITHER</span><p>Neither layer found publicly</p></div>
+              </div>
+            </div>
+            <div class="method-card">
+              <h3>reporting_cadence</h3>
+              <p>Frequency of public performance reporting to committee or a public register.</p>
+              <div class="method-values">
+                <div class="method-value"><span class="pill pill-missing">QUARTERLY</span><p>Committee item every ~3 months</p></div>
+                <div class="method-value"><span class="pill pill-missing">ANNUALLY</span><p>Annual grant round report</p></div>
+                <div class="method-value"><span class="pill pill-missing">AD_HOC</span><p>Appears without a regular slot</p></div>
+                <div class="method-value"><span class="pill pill-missing">NONE</span><p>No public cadence found</p></div>
+              </div>
+            </div>
+            <div class="method-card">
+              <h3>join_feasibility</h3>
+              <p>Quality of identifiers inside public eval documents.</p>
+              <div class="method-values">
+                <div class="method-value"><span class="pill pill-active">HIGH</span><p>Stable IDs + formal org names (e.g. TH 8xxx)</p></div>
+                <div class="method-value"><span class="pill pill-outdated">MEDIUM</span><p>Formal names; some ambiguity</p></div>
+                <div class="method-value"><span class="pill pill-missing">LOW</span><p>No public eval, or names too informal</p></div>
+              </div>
+            </div>
+            <div class="method-card">
+              <h3>Confidence score</h3>
+              <p>0.00–1.00. Rows at ≤ 0.30 are defaults for unscanned boroughs.</p>
+              <div class="method-values">
+                <div class="method-value"><span class="pill pill-active">0.85+</span><p>Committee PDFs read; data observed</p></div>
+                <div class="method-value"><span class="pill pill-outdated">0.55–0.84</span><p>Landing pages; some PDFs checked</p></div>
+                <div class="method-value"><span class="pill pill-missing">0.31–0.54</span><p>Light web search only</p></div>
+                <div class="method-value"><span class="pill pill-neither">≤ 0.30</span><p>Default — not scanned</p></div>
+              </div>
+            </div>
           </div>
-        </div>
+        </section>
 
-        <div class="method-card">
-          <h3>eval_accessibility</h3>
-          <p style="font-size:0.81rem;color:var(--text-secondary);margin-bottom:0.75rem">
-            Format of publicly available grant performance data — what happened after funding, not award decisions.
+        <section id="layer-2" class="method-block">
+          <span class="section-label">Layer 2</span>
+          <h2>London Councils</h2>
+          <p>
+            Six Grants Committee packs (Mar 2024–Nov 2025). Method: Green 80–100 · Amber 55–79 · Red 0–54
+            (performance 70% / quality 10% / compliance 20%). Early packs have Table 2; later packs go narrative,
+            so the RAG matrix is human-checked against the papers. Award IDs from the May 2025 360Giving workbook.
           </p>
-          <div class="method-values">
-            <div class="method-value"><span class="pill pill-structured">STRUCTURED</span><p>Per-project rows with machine-extractable fields (RAG, amount, org name)</p></div>
-            <div class="method-value"><span class="pill pill-narrative">NARRATIVE</span><p>Performance in prose or aggregate, not structured per-project</p></div>
-            <div class="method-value"><span class="pill pill-closed">CLOSED</span><p>No public performance trail found</p></div>
+          <div class="pack-block">
+            <h3>{sources.londonCouncils.committee}</h3>
+            <p>
+              <a href={sources.londonCouncils.meetingsIndex} target="_blank" rel="noopener">Meetings index</a>
+              · {sources.londonCouncils.packs.length} packs
+            </p>
+            <ul>
+              {sources.londonCouncils.packs.map((p) => (
+                <li>
+                  <span>{p.label}</span>
+                  <a href={p.official} target="_blank" rel="noopener">Official</a>
+                  <a href={p.extract} target="_blank" rel="noopener">Extract</a>
+                </li>
+              ))}
+            </ul>
           </div>
-        </div>
+        </section>
 
-        <div class="method-card">
-          <h3>award_eval_join</h3>
-          <p style="font-size:0.81rem;color:var(--text-secondary);margin-bottom:0.75rem">
-            Whether the award layer (360Giving) and the eval layer can be linked. This is the core Data Capacity Gap indicator.
+        <section id="layer-3" class="method-block">
+          <span class="section-label">Layer 3</span>
+          <h2>Tower Hamlets MCGP</h2>
+          <p>
+            Appendix 3 project summaries, eight packs (Nov 2023–Dec 2025). RAG and notes parsed from PDF text.
+            Committee project IDs (8xxx/9xxx). No 360Giving award file for the council as publisher —
+            these IDs cannot yet be joined to 360Giving grants. Officer notes are auto-extracted and may be truncated.
           </p>
-          <div class="method-values">
-            <div class="method-value"><span class="pill pill-possible">POSSIBLE</span><p>Both layers exist and identifiers could link them</p></div>
-            <div class="method-value"><span class="pill pill-awards-only">AWARDS ONLY</span><p>Awards published; no public eval layer</p></div>
-            <div class="method-value"><span class="pill pill-eval-only">EVAL ONLY</span><p>Eval published; no 360Giving award layer</p></div>
-            <div class="method-value"><span class="pill pill-neither">NEITHER</span><p>Neither layer found publicly</p></div>
+          <div class="pack-block">
+            <h3>{sources.towerHamlets.committee}</h3>
+            <p>
+              <a href={sources.towerHamlets.meetingsIndex} target="_blank" rel="noopener">Meeting list</a>
+              · {sources.towerHamlets.packs.length} packs
+            </p>
+            <ul>
+              {sources.towerHamlets.packs.map((p) => (
+                <li>
+                  <span>{p.label}</span>
+                  <a href={p.official} target="_blank" rel="noopener">Official</a>
+                  <a href={p.extract} target="_blank" rel="noopener">Extract</a>
+                </li>
+              ))}
+            </ul>
           </div>
-        </div>
+        </section>
 
-        <div class="method-card">
-          <h3>reporting_cadence</h3>
-          <p style="font-size:0.81rem;color:var(--text-secondary);margin-bottom:0.75rem">
-            Frequency of <em>public performance reporting</em> to committee or public register.
+        <section id="ids" class="method-block">
+          <span class="section-label">Join keys</span>
+          <h2>Identifiers we use</h2>
+          <p>We don’t invent a parallel ID space. Align to what already exists.</p>
+          <ul class="id-list">
+            <li><strong>Council</strong> — 360Giving org ID <code>GB-LAE-*</code> and ONS <code>E09*</code> on the borough index.</li>
+            <li><strong>TH project</strong> — committee Appendix 3 ID. Not a 360Giving grant ID.</li>
+            <li><strong>LC grant</strong> — programme ref (<code>01</code>, <code>03</code>…) plus <code>360G-LondonCouncils-*</code> and charity number where the workbook has them.</li>
+          </ul>
+        </section>
+
+        <section id="sources" class="method-block">
+          <span class="section-label">Provenance</span>
+          <h2>Source packs</h2>
+          <p>
+            Official meeting pages plus the text extracts the parsers ran on. Full list on
+            <a href="/sources">/sources</a>. Amber ⚠ flags on the explorers mark human-checked RAG or auto-extracted narrative.
           </p>
-          <div class="method-values">
-            <div class="method-value"><span class="pill pill-missing">QUARTERLY</span><p>Constitutional committee item every ~3 months</p></div>
-            <div class="method-value"><span class="pill pill-missing">ANNUALLY</span><p>Annual grant round report</p></div>
-            <div class="method-value"><span class="pill pill-missing">AD_HOC</span><p>Appears in papers without regular scheduled slots</p></div>
-            <div class="method-value"><span class="pill pill-missing">NONE</span><p>No public reporting cadence found</p></div>
-          </div>
-        </div>
+        </section>
 
-        <div class="method-card">
-          <h3>join_feasibility</h3>
-          <p style="font-size:0.81rem;color:var(--text-secondary);margin-bottom:0.75rem">
-            Quality of identifiers inside public eval documents — how easily could eval data be parsed and matched?
-          </p>
-          <div class="method-values">
-            <div class="method-value"><span class="pill pill-active">HIGH</span><p>Stable internal IDs + formal org names (e.g. TH 8xxx/9xxx project IDs)</p></div>
-            <div class="method-value"><span class="pill pill-outdated">MEDIUM</span><p>Formal names present; some ambiguity</p></div>
-            <div class="method-value"><span class="pill pill-missing">LOW</span><p>No public eval, or names too informal to match</p></div>
+        <section id="scope" class="method-block">
+          <span class="section-label">Scope</span>
+          <h2>What this is — and isn't</h2>
+          <div class="scope-list">
+            <div class="scope-item is">
+              <span class="scope-tag is">Is</span>
+              <p>Working explorers for Tower Hamlets MCGP and London Councils, from public committee papers</p>
+            </div>
+            <div class="scope-item is">
+              <span class="scope-tag is">Is</span>
+              <p>A coverage scan of London boroughs — awards vs eval vs join — with 360Giving <code>GB-LAE-*</code> IDs</p>
+            </div>
+            <div class="scope-item is">
+              <span class="scope-tag is">Is</span>
+              <p>Source extracts next to official meeting links, with flags where text was extracted or RAG was human-checked</p>
+            </div>
+            <div class="scope-item not">
+              <span class="scope-tag not">Not</span>
+              <p>A join between awards and evaluation — Tower Hamlets committee IDs are not 360Giving grant IDs</p>
+            </div>
+            <div class="scope-item not">
+              <span class="scope-tag not">Not</span>
+              <p>A live scan of all 33 boroughs — the coverage index is a static light scan; about 15 rows are unscanned defaults</p>
+            </div>
+            <div class="scope-item not">
+              <span class="scope-tag not">Not</span>
+              <p>Affiliated with 360Giving, London Councils, or any borough</p>
+            </div>
           </div>
-        </div>
+        </section>
 
-        <div class="method-card">
-          <h3>Confidence score</h3>
-          <p style="font-size:0.81rem;color:var(--text-secondary);margin-bottom:0.75rem">
-            0.00–1.00. Rows at ≤ 0.30 are defaults for unscanned boroughs.
-          </p>
-          <div class="method-values">
-            <div class="method-value"><span class="pill pill-active">0.85+</span><p>Committee PDFs read; data directly observed</p></div>
-            <div class="method-value"><span class="pill pill-outdated">0.55–0.84</span><p>Web search + landing pages; some PDFs checked</p></div>
-            <div class="method-value"><span class="pill pill-missing">0.31–0.54</span><p>Light web search only; limited evidence</p></div>
-            <div class="method-value"><span class="pill pill-neither">≤ 0.30</span><p>Default — not scanned</p></div>
-          </div>
-        </div>
-
+        <section id="caveats" class="method-block">
+          <span class="section-label">Limits</span>
+          <h2>Caveats</h2>
+          <ul class="id-list">
+            <li>~15 boroughs are defaults — treat them as unmeasured, not confirmed MISSING/CLOSED.</li>
+            <li><strong>Tower Hamlets join HIGH</strong> refers to within-eval corpus matching, not 360Giving join.</li>
+            <li>RBKC quarterly cadence is claimed in the VSSF FAQ; per-project appendix not confirmed — confidence 0.55.</li>
+            <li>GLA is ACTIVE for its full grant portfolio; VCS community grants modelled here may differ.</li>
+            <li>London Councils and GLA are pan-London bodies — they appear as callouts, not map cells.</li>
+          </ul>
+        </section>
       </div>
-
-      <div class="method-note">
-        <h3>Caveats</h3>
-        <ul>
-          <li>~15 boroughs are defaults — treat them as unmeasured, not confirmed MISSING/CLOSED.</li>
-          <li><strong>Tower Hamlets join HIGH</strong> refers to within-eval corpus matching, not 360Giving join. <code>award_eval_join = EVAL_ONLY</code> captures this explicitly.</li>
-          <li>RBKC quarterly cadence is claimed in the VSSF FAQ; per-project appendix not confirmed — confidence 0.55.</li>
-          <li>GLA is ACTIVE for its full grant portfolio; VCS community grants modelled here may differ.</li>
-          <li>London Councils and GLA are pan-London bodies — they appear as callouts, not map cells.</li>
-        </ul>
-      </div>
-
     </div>
   </section>
 
+  <script>
+    const links = [...document.querySelectorAll<HTMLAnchorElement>('.method-toc a')];
+    const sections = links
+      .map((a) => document.querySelector(a.getAttribute('href') || ''))
+      .filter((el): el is HTMLElement => el instanceof HTMLElement);
+
+    function setActive() {
+      let current = sections[0];
+      for (const section of sections) {
+        if (section.getBoundingClientRect().top <= 96) current = section;
+      }
+      links.forEach((link) => {
+        const on = link.getAttribute('href') === `#${current.id}`;
+        link.classList.toggle('active', on);
+      });
+    }
+
+    setActive();
+    window.addEventListener('scroll', setActive, { passive: true });
+  </script>
 </Layout>
 
 <style>
-.method-note {
+.method-layout {
+  display: grid;
+  grid-template-columns: 180px minmax(0, 1fr);
+  gap: 2.5rem;
+  align-items: start;
+}
+.method-toc {
+  position: sticky;
+  top: 72px;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  padding-top: 0.25rem;
+}
+.method-toc a {
+  font-size: 0.78rem;
+  color: var(--text-muted);
+  text-decoration: none;
+  padding: 0.25rem 0 0.25rem 0.65rem;
+  border-left: 2px solid var(--border);
+}
+.method-toc a:hover {
+  color: var(--text-primary);
+  border-left-color: var(--accent-border);
+  text-decoration: none;
+}
+.method-toc a.active {
+  color: var(--accent);
+  border-left-color: var(--accent);
+  font-weight: 600;
+}
+.method-block {
+  scroll-margin-top: 96px;
+  margin-bottom: 3rem;
+}
+.method-block h2 {
+  font-size: 1.35rem;
+  letter-spacing: -0.02em;
+  margin: 0.35rem 0 0.75rem;
+}
+.method-block > p {
+  font-size: 0.9rem;
+  line-height: 1.65;
+  max-width: 640px;
+  margin-bottom: 1.15rem;
+}
+.method-card p {
+  font-size: 0.81rem;
+  color: var(--text-secondary);
+  margin-bottom: 0.75rem;
+}
+.pack-block {
   background: var(--bg-subtle);
   border: 1px solid var(--border);
   border-radius: var(--radius-lg);
-  padding: 1.5rem;
-  margin-top: 1.5rem;
-  font-size: 0.82rem;
+  padding: 1.15rem 1.25rem;
 }
-.method-note h3 { font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--text-muted); margin-bottom: 0.75rem; font-weight: 600; }
-.method-note ul { padding-left: 1.1rem; color: var(--text-secondary); }
-.method-note li { margin-bottom: 0.45rem; line-height: 1.6; }
-.method-note code { font-family: var(--font-mono); font-size: 0.76rem; background: var(--border); padding: 0.1rem 0.3rem; border-radius: 3px; }
+.pack-block h3 {
+  font-size: 0.82rem;
+  margin-bottom: 0.25rem;
+}
+.pack-block > p {
+  font-size: 0.8rem;
+  margin-bottom: 0.75rem;
+}
+.pack-block ul { list-style: none; padding: 0; margin: 0; }
+.pack-block li {
+  display: grid;
+  grid-template-columns: 1fr auto auto;
+  gap: 0.75rem;
+  align-items: center;
+  font-size: 0.8rem;
+  padding: 0.4rem 0;
+  border-top: 1px solid var(--border);
+  color: var(--text-secondary);
+}
+.pack-block li:first-of-type { border-top: none; }
+.id-list {
+  padding-left: 1.1rem;
+  font-size: 0.88rem;
+  color: var(--text-secondary);
+  max-width: 640px;
+}
+.id-list li { margin-bottom: 0.45rem; line-height: 1.6; }
+.id-list code {
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  background: var(--border);
+  padding: 0.1rem 0.3rem;
+  border-radius: 3px;
+}
+.scope-list { display: flex; flex-direction: column; gap: 0.5rem; margin-top: 0.5rem; max-width: 680px; }
+.scope-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+  padding: 0.65rem 0.875rem;
+  border-radius: var(--radius);
+  border: 1px solid var(--border);
+  background: var(--bg);
+}
+.scope-item p { font-size: 0.83rem; margin: 0; color: var(--text-secondary); }
+.scope-item code {
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  background: var(--border);
+  padding: 0.1rem 0.3rem;
+  border-radius: 3px;
+}
+.scope-tag {
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  font-weight: 600;
+  padding: 0.15rem 0.4rem;
+  border-radius: 3px;
+  white-space: nowrap;
+  flex-shrink: 0;
+  margin-top: 0.1rem;
+}
+.scope-tag.is { background: var(--teal-100); color: var(--teal-700); }
+.scope-tag.not { background: var(--slate-100); color: var(--slate-500); }
+
+@media (max-width: 800px) {
+  .method-layout { grid-template-columns: 1fr; }
+  .method-toc {
+    position: static;
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: 0.5rem 1rem;
+    padding-bottom: 1rem;
+    border-bottom: 1px solid var(--border);
+    margin-bottom: 1.5rem;
+  }
+  .method-toc a { border-left: none; padding-left: 0; }
+  .pack-block li { grid-template-columns: 1fr; gap: 0.2rem; }
+}
 </style>
