@@ -1,50 +1,156 @@
 ---
 import Layout from '../layouts/Layout.astro';
+import '../styles/mcgp-grants.css';
 ---
-<Layout title="Tower Hamlets" activePage="tower-hamlets">
 
-  <section style="background:var(--bg-subtle);border-bottom:1px solid var(--border);padding:2rem 0">
+<Layout
+  title="Tower Hamlets"
+  activePage="tower-hamlets"
+  description="Tower Hamlets Mayor's Community Grants Programme — grant health explorer from committee Appendix 3 PDFs."
+>
+  <section class="mgh-hero">
     <div class="container">
-      <span class="section-label">Layer 3</span>
-      <h1 style="font-size:1.75rem">Tower Hamlets MCGP</h1>
-      <p style="max-width:560px;margin-top:0.5rem;font-size:0.9rem">
-        Mainstream Community Grants Programme — the highest-fidelity grant evaluation data in the L1 index.
-        Per-project RAG, ward-level geography, grant amounts, and officer notes published quarterly to Grants Determination Sub-Committee.
+      <span class="section-label">Tower Hamlets</span>
+      <h1 style="font-size:1.75rem">Mayor’s Community Grants</h1>
+      <p class="mgh-hero-lede">
+        111 projects · £11.96m · five themes. Officer RAG ratings from Grants Determination
+        Sub-Committee Appendix&nbsp;3 — eight reporting packs, Nov&nbsp;2023 to Dec&nbsp;2025.
       </p>
+      <div class="mgh-view-toggle" role="tablist" aria-label="Tower Hamlets views">
+        <button type="button" class="mgh-view-link active" role="tab" aria-selected="true" data-view="explorer" id="mgh-tab-explorer">
+          Explorer
+        </button>
+        <button type="button" class="mgh-view-link" role="tab" aria-selected="false" data-view="insights" id="mgh-tab-insights">
+          Insights
+        </button>
+      </div>
     </div>
   </section>
 
-  <section class="section">
+  <section class="mgh-panel" id="mgh-panel-explorer" data-panel="explorer">
     <div class="container">
-      <div class="stub-badge">L3 deep dive — in progress</div>
+      <div class="mgh-explorer-header">
+        <h2>Grant health explorer</h2>
+        <p>Filter by quarter, theme, and RAG. Circles are wards. Size is how many projects name that ward.</p>
+      </div>
 
-      <div class="stub-cards">
-        <div class="stub-card highlight">
-          <div class="stub-card-tag">Current prototype</div>
-          <p>The Grant Health Registry — interactive project map and scrollytelling narrative built from MCGP Appendix 3 PDFs.</p>
-          <a href="https://hudaa.dev/experiments/grant-health" target="_blank" class="stub-link">View Grant Health Registry →</a>
+      <div class="mgh-controls">
+        <div class="mgh-control-group" id="mgh-period-btns">
+          <label>Quarter</label>
         </div>
-        <div class="stub-card">
-          <div class="stub-card-tag">L3 planned</div>
-          <p>Structured per-project outcomes, theme spend, ward distribution, and longitudinal trend across quarterly cycles.</p>
+        <div class="mgh-control-group">
+          <label>Theme</label>
+          <button type="button" class="mgh-btn active" data-theme-filter="all">All</button>
+          <button type="button" class="mgh-btn" data-theme-filter="1">Cost of living</button>
+          <button type="button" class="mgh-btn" data-theme-filter="2">Education</button>
+          <button type="button" class="mgh-btn" data-theme-filter="3">Culture &amp; jobs</button>
+          <button type="button" class="mgh-btn" data-theme-filter="4">Public services</button>
+          <button type="button" class="mgh-btn" data-theme-filter="5">Communities</button>
+        </div>
+        <div class="mgh-control-group">
+          <label>RAG</label>
+          <button type="button" class="mgh-btn active" data-rag-filter="all">All</button>
+          <button type="button" class="mgh-btn rag-green" data-rag-filter="GREEN">Green</button>
+          <button type="button" class="mgh-btn rag-amber" data-rag-filter="AMBER">Amber</button>
+          <button type="button" class="mgh-btn rag-red" data-rag-filter="RED">Red</button>
         </div>
       </div>
 
-      <div class="stub-meta">
-        <div class="stub-meta-row">
-          <span class="stub-meta-label">Source</span>
-          <span>GDSC Appendix 3 PDFs · <a href="https://democracy.towerhamlets.gov.uk/ieListMeetings.aspx?CId=585" target="_blank">democracy.towerhamlets.gov.uk</a></span>
+      <div class="mgh-theme-strip" id="mgh-theme-strip"></div>
+
+      <div class="mgh-explorer-body">
+        <div class="mgh-bw-col">
+          <div class="mgh-bw-col-title" id="mgh-project-list-title">Projects</div>
+          <div class="mgh-boroughwide-list" id="mgh-boroughwide-list"></div>
         </div>
-        <div class="stub-meta-row">
-          <span class="stub-meta-label">Status</span>
-          <span>EVAL_ONLY — no 360Giving award publish. Project IDs (8xxx/9xxx) stable. Join feasibility: HIGH within corpus.</span>
+        <div class="mgh-map-wrap">
+          <svg id="mgh-map-svg" role="img" aria-label="Tower Hamlets ward schematic with grant project pins"></svg>
+          <div class="mgh-map-legend" aria-hidden="true">
+            <span><i class="mgh-map-key green"></i> On track</span>
+            <span><i class="mgh-map-key amber"></i> At risk</span>
+            <span><i class="mgh-map-key red"></i> Off track</span>
+          </div>
         </div>
-        <div class="stub-meta-row">
-          <span class="stub-meta-label">Cadence</span>
-          <span>Quarterly constitutional reporting (Mar / Jun / Sep / Dec)</span>
+        <div class="mgh-card-panel" id="mgh-card-panel">
+          <div class="mgh-card-empty">Select a project from the list or map</div>
         </div>
+      </div>
+
+      <div class="provenance-box" style="margin-top:1.5rem">
+        <h3>Data notes</h3>
+        <p>
+          Appendix&nbsp;3 from the Grants Determination Sub-Committee (eight packs, Nov 2023–Dec 2025).
+          Committee project IDs (8xxx/9xxx) are not 360Giving grant IDs — Tower Hamlets does not publish this programme as a 360Giving award file.
+          Officer notes are text-extracted from PDFs
+          <span class="og-flag" title="Auto-extracted from PDF text. May be truncated or include neighbouring lines." aria-label="Extracted text — may be imperfect">
+            <svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><path fill="currentColor" d="M8 1.2 15.2 14.2H.8L8 1.2z"/><path fill="#fff" d="M7.35 6.1h1.3v4.1h-1.3zM7.35 11.1h1.3v1.3h-1.3z"/></svg>
+          </span>
+          ·
+          <a href="/sources">Source packs</a>
+          ·
+          <a href="https://democracy.towerhamlets.gov.uk/ieListMeetings.aspx?CId=585" target="_blank" rel="noopener">GDSC meetings</a>
+        </p>
       </div>
     </div>
   </section>
 
+  <section class="mgh-panel mgh-insights" id="mgh-panel-insights" data-panel="insights" hidden>
+    <div class="container mgh-insights-wrap">
+      <div class="mgh-kpi-strip" id="mgh-kpi-strip"></div>
+
+      <div class="mgh-dash-grid">
+        <section class="mgh-dash-card mgh-dash-span-7">
+          <header class="mgh-dash-head">
+            <h3>Portfolio RAG</h3>
+            <span class="mgh-dash-sub" id="mgh-portfolio-foot"></span>
+          </header>
+          <div class="mgh-portfolio" id="mgh-portfolio-chart" aria-live="polite"></div>
+        </section>
+
+        <section class="mgh-dash-card mgh-dash-span-5">
+          <header class="mgh-dash-head">
+            <h3>Theme risk</h3>
+            <span class="mgh-dash-sub">Share of projects ever amber/red</span>
+          </header>
+          <div class="mgh-theme-risk" id="mgh-theme-risk"></div>
+        </section>
+
+        <section class="mgh-dash-card mgh-dash-span-12">
+          <header class="mgh-dash-head">
+            <h3>Project arcs</h3>
+            <span class="mgh-dash-sub">Steady · recovery · late drop</span>
+          </header>
+          <div class="mgh-arcs" id="mgh-arcs"></div>
+        </section>
+
+        <section class="mgh-dash-card mgh-dash-span-7">
+          <header class="mgh-dash-head">
+            <h3>Stuck watchlist</h3>
+            <span class="mgh-dash-sub">Amber/red ≥2 consecutive quarters</span>
+          </header>
+          <div class="mgh-stuck" id="mgh-stuck-list"></div>
+        </section>
+
+        <section class="mgh-dash-card mgh-dash-span-5">
+          <header class="mgh-dash-head">
+            <h3>RAG movement</h3>
+            <span class="mgh-dash-sub">Consecutive-period changes</span>
+          </header>
+          <div class="mgh-movement" id="mgh-movement"></div>
+        </section>
+      </div>
+
+      <div class="mgh-insights-actions">
+        <button type="button" class="mgh-insights-cta" data-view="explorer">Open explorer →</button>
+        <p class="mgh-insights-note">
+          Same Appendix&nbsp;3 extracts as the explorer · Nov 2023–Dec 2025 · stuck = consecutive amber/red
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <script>
+    import { initMcgpGrants } from '../scripts/mcgp-grants.ts';
+    initMcgpGrants();
+  </script>
 </Layout>

@@ -1,37 +1,140 @@
 ---
 import Layout from '../layouts/Layout.astro';
+import '../styles/mcgp-grants.css';
+import '../styles/lc-grants.css';
 ---
-<Layout title="Pan-London" activePage="london-councils">
 
-  <section style="background:var(--bg-subtle);border-bottom:1px solid var(--border);padding:2rem 0">
+<Layout
+  title="Pan-London"
+  activePage="london-councils"
+  description="London Councils Pan-London Grants Programme — RAG explorer from Grants Committee papers."
+>
+  <section class="mgh-hero">
     <div class="container">
-      <span class="section-label">Layer 2</span>
-      <h1 style="font-size:1.75rem">Pan-London grant bodies</h1>
-      <p style="max-width:540px;margin-top:0.5rem;font-size:0.9rem">Deep-dive into London Councils Grants Programme, GLA funding, and thematic pan-London funders — how their award and evaluation cycles interact across boroughs.</p>
+      <span class="section-label">London Councils</span>
+      <h1 style="font-size:1.75rem">Pan-London grants</h1>
+      <p class="mgh-hero-lede">
+        15 partnerships · homelessness and domestic and sexual abuse · RAG scored Green 80–100, Amber 55–79, Red 0–54.
+        Six Grants Committee packs, Mar&nbsp;2024–Nov&nbsp;2025.
+      </p>
+      <div class="mgh-view-toggle" role="tablist" aria-label="London Councils views">
+        <button type="button" class="mgh-view-link active" role="tab" aria-selected="true" data-view="explorer">Explorer</button>
+        <button type="button" class="mgh-view-link" role="tab" aria-selected="false" data-view="insights">Insights</button>
+      </div>
     </div>
   </section>
 
-  <section class="section">
+  <section class="mgh-panel" id="lc-panel-explorer" data-panel="explorer">
     <div class="container">
-      <div class="stub-badge">Coming — L2</div>
+      <div class="mgh-explorer-header">
+        <h2>Grant health explorer</h2>
+        <p>Filter by committee pack, priority, and RAG. Select a project for the officer update.</p>
+      </div>
 
-      <div class="stub-cards">
-        <div class="stub-card highlight">
-          <div class="stub-card-tag">London Councils</div>
-          <p>Grants Committee packs (Mar / Jul / Nov). ~14–16 pan-London projects. RAG methodology at 80/55 thresholds. 2026–30 prospectus commits to a public portal.</p>
-          <a href="https://www.londoncouncils.gov.uk/grants-committee" target="_blank" class="stub-link">Grants Committee →</a>
+      <div class="mgh-controls">
+        <div class="mgh-control-group" id="lc-period-btns">
+          <label>Pack</label>
         </div>
-        <div class="stub-card">
-          <div class="stub-card-tag">GLA</div>
-          <p>Active 360Giving publisher with quarterly drops. Award layer is open; no VCS-style RAG evaluation appendix found in current scan.</p>
-          <a href="https://grantnav.threesixtygiving.org/org/GB-LAE-GLA" target="_blank" class="stub-link">GrantNav →</a>
+        <div class="mgh-control-group">
+          <label>Priority</label>
+          <button type="button" class="mgh-btn active" data-priority-filter="all">All</button>
+          <button type="button" class="mgh-btn" data-priority-filter="1">Homelessness</button>
+          <button type="button" class="mgh-btn" data-priority-filter="2">Domestic abuse</button>
+        </div>
+        <div class="mgh-control-group">
+          <label>RAG</label>
+          <button type="button" class="mgh-btn active" data-rag-filter="all">All</button>
+          <button type="button" class="mgh-btn rag-green" data-rag-filter="GREEN">Green</button>
+          <button type="button" class="mgh-btn rag-amber" data-rag-filter="AMBER">Amber</button>
+          <button type="button" class="mgh-btn rag-red" data-rag-filter="RED">Red</button>
         </div>
       </div>
 
-      <p style="margin-top:2rem;font-size:0.82rem;color:var(--text-muted)">
-        L2 will include comparative analysis of multi-borough grant outcomes vs borough-level data.
-      </p>
+      <div class="mgh-theme-strip lc-priority-strip" id="lc-priority-strip"></div>
+
+      <div class="lc-explorer-body">
+        <div class="mgh-bw-col">
+          <div class="mgh-bw-col-title" id="lc-project-list-title">Projects</div>
+          <div class="mgh-boroughwide-list" id="lc-project-list"></div>
+        </div>
+        <div class="mgh-card-panel lc-card-panel" id="lc-card-panel">
+          <div class="mgh-card-empty">Select a project from the list</div>
+        </div>
+      </div>
+
+      <div class="provenance-box" style="margin-top:1.5rem">
+        <h3>Data notes</h3>
+        <p>
+          RAG from Grants Committee performance reports (Mar/Jul/Nov). Method: Green 80–100 · Amber 55–79 · Red 0–54.
+          Later packs go narrative — RAG matrix is human-checked against the papers
+          <span class="og-flag" title="RAG ratings human-checked from committee papers. Later packs have no stable Table 2." aria-label="Human-checked RAG">
+            <svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><path fill="currentColor" d="M8 1.2 15.2 14.2H.8L8 1.2z"/><path fill="#fff" d="M7.35 6.1h1.3v4.1h-1.3zM7.35 11.1h1.3v1.3h-1.3z"/></svg>
+          </span>
+          Award IDs from the programme’s 360Giving workbook (May 2025) — grant IDs like <code>360G-LondonCouncils-01</code>.
+          ·
+          <a href="/sources">Source packs</a>
+          ·
+          <a href="https://www.londoncouncils.gov.uk/who-we-are/leadership-and-committees/committee-meetings/grants-committee-meetings" target="_blank" rel="noopener">Committee meetings</a>
+        </p>
+      </div>
     </div>
   </section>
 
+  <section class="mgh-panel mgh-insights" id="lc-panel-insights" data-panel="insights" hidden>
+    <div class="container mgh-insights-wrap">
+      <div class="mgh-kpi-strip" id="lc-kpi-strip"></div>
+
+      <div class="mgh-dash-grid">
+        <section class="mgh-dash-card mgh-dash-span-7">
+          <header class="mgh-dash-head">
+            <h3>Portfolio RAG</h3>
+            <span class="mgh-dash-sub" id="lc-portfolio-foot"></span>
+          </header>
+          <div class="mgh-portfolio" id="lc-portfolio-chart"></div>
+        </section>
+
+        <section class="mgh-dash-card mgh-dash-span-5">
+          <header class="mgh-dash-head">
+            <h3>Priority risk</h3>
+            <span class="mgh-dash-sub">Ever amber/red share</span>
+          </header>
+          <div class="mgh-theme-risk" id="lc-priority-risk"></div>
+        </section>
+
+        <section class="mgh-dash-card mgh-dash-span-12">
+          <header class="mgh-dash-head">
+            <h3>Project arcs</h3>
+            <span class="mgh-dash-sub">Steady · recovery · late drop</span>
+          </header>
+          <div class="mgh-arcs" id="lc-arcs"></div>
+        </section>
+
+        <section class="mgh-dash-card mgh-dash-span-7">
+          <header class="mgh-dash-head">
+            <h3>Stuck watchlist</h3>
+            <span class="mgh-dash-sub">Amber/red ≥2 consecutive packs</span>
+          </header>
+          <div class="mgh-stuck" id="lc-stuck-list"></div>
+        </section>
+
+        <section class="mgh-dash-card mgh-dash-span-5">
+          <header class="mgh-dash-head">
+            <h3>RAG movement</h3>
+            <span class="mgh-dash-sub">Pack-to-pack changes</span>
+          </header>
+          <div class="mgh-movement" id="lc-movement"></div>
+        </section>
+      </div>
+
+      <div class="mgh-insights-actions">
+        <button type="button" class="mgh-insights-cta" data-view="explorer">Open explorer →</button>
+        <p class="mgh-insights-note">Same committee extracts as the explorer · Mar 2024–Nov 2025</p>
+      </div>
+    </div>
+  </section>
+
+  <script>
+    import { initLcGrants } from '../scripts/lc-grants.ts';
+    initLcGrants();
+  </script>
 </Layout>

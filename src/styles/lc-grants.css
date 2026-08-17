@@ -1,0 +1,35 @@
+/* London Councils explorer — extends mgh-* from mcgp-grants.css */
+
+.lc-explorer-body {
+  display: grid;
+  grid-template-columns: 280px 1fr;
+  gap: 0.75rem;
+  min-height: 420px;
+  align-items: start;
+}
+
+.lc-card-panel {
+  min-height: 420px;
+}
+
+.lc-priority-strip {
+  grid-template-columns: repeat(2, 1fr);
+  max-width: 520px;
+}
+
+.lc-meta-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  margin-bottom: 0.75rem;
+}
+
+.lc-amount {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  color: var(--text-secondary);
+}
+
+@media (max-width: 800px) {
+  .lc-explorer-body { grid-template-columns: 1fr; }
+}
